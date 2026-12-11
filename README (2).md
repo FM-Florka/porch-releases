@@ -1,0 +1,64 @@
+# porch.
+
+> A place to stop by. A friend to listen with.
+
+**porch.** is a music player for Android. Find songs, save favorites, and build Mixes for every mood — no account, no ads, completely free.
+
+This repo is dedicated to **releases (APK files)** of porch. The source code is not stored here.
+
+## Download
+
+Latest version: **v0.1.0**
+
+- Releases page: https://github.com/FM-Florka/porch-releases/releases/latest
+- Direct APK download: https://github.com/FM-Florka/porch-releases/releases/download/v0.1.0/porch-v0.1.0.apk
+
+porch. is distributed directly as an APK file, not through the Play Store. Download porch. only from this official repo.
+
+## Features
+
+- **Find songs** — search for songs, artists, or albums you love.
+- **Save favorites** — favorite songs are downloaded automatically over WiFi or mobile data.
+- **Listen offline** — works for songs that have already been downloaded.
+- **Gapless Mixes** — connect songs with smooth transitions; adjust each transition yourself, to match the mood.
+- **Lyrics & translation** — follow along and understand the meaning.
+- **No account** — open the app and start listening right away.
+- **Everything free, no ads.**
+
+## Installation
+
+1. Download the APK file from this repo.
+2. If prompted, allow installation from this source in your Android settings.
+3. Open the downloaded file and tap **Install**.
+
+Notes:
+
+- Android shows a warning for every app installed from outside the Play Store. For APKs from this repo, that warning is expected.
+- After porch. is installed, you can turn off the "install apps from this source" permission in your Android settings.
+
+## Quick FAQ
+
+**Is it really free?**
+Yes. Every feature of porch. can be used without paying, and there are no ads.
+
+**Do I need an account?**
+No. There is no sign-up or sign-in. Once installed, you can search for and play songs right away.
+
+**Can I use it on iPhone?**
+Not yet. porch. is only available for Android.
+
+**Can I listen without internet?**
+Yes, for songs that have already been downloaded. Save your favorite songs, and porch. downloads them automatically over WiFi or mobile data.
+
+**What is a Mix?**
+A feature that connects songs with smooth, gapless transitions. You can adjust each transition yourself, to match the mood.
+
+## Privacy
+
+porch. doesn't ask for an account, so there is no personal data you need to hand over just to listen to music — no email, no password, no phone number, no card details.
+
+## Release list
+
+| Version | File |
+| --- | --- |
+| v0.1.0 | [porch-v0.1.0.apk](https://github.com/FM-Florka/porch-releases/releases/download/v0.1.0/porch-v0.1.0.apk) |
