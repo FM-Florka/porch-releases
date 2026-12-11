@@ -1,4 +1,4 @@
-# porch.
+# Porch.
 
 > A place to stop by. A friend to listen with.
 
@@ -8,7 +8,7 @@ This repo is dedicated to **releases (APK files)** of porch. The source code is 
 
 ## Download
 
-Latest version: **v0.1.0**
+Latest version: **v0.1.1**
 
 - Releases page: https://github.com/FM-Florka/porch-releases/releases/latest
 - Direct APK download: https://github.com/FM-Florka/porch-releases/releases/download/v0.1.1/porch-v0.1.1.apk
