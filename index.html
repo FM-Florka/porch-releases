@@ -26,9 +26,6 @@
   .hero{position:relative;min-height:100vh;overflow:hidden;background:#1a1420 url("assets/hero-bg.jpg") center/cover no-repeat;
     display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
   .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.38)}
-  /* grain */
-  .hero::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.2;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/220px 220px}
   .hero>*{position:relative;z-index:1}
 
   .top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;min-height:48px}
