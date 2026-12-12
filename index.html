@@ -7,7 +7,7 @@
 <meta name="description" content="Porch: pemutar musik gratis untuk Android. Tanpa iklan, tanpa akun.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#0f1115;--pink:#c9587f;--pink-soft:#efc9d6;
@@ -33,6 +33,7 @@
     -webkit-mask-size:100% calc(100% - 169px),max(100%,1200px) 170px;mask-size:100% calc(100% - 169px),max(100%,1200px) 170px}
   .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
   .hero>*{position:relative;z-index:1}
+  .hero{position:relative;z-index:100}  /* hero (mask = stacking context) di atas section bawah, supaya navbar tidak tertimpa */
 
   .top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;min-height:48px}
   .logo img{height:44px;width:auto;display:block}
@@ -73,6 +74,8 @@
   @media(max-width:760px){
     .hero{-webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;-webkit-mask-size:100% calc(100% - 169px),960px 170px;mask-size:100% calc(100% - 169px),960px 170px;-webkit-mask-position:top,center bottom;mask-position:top,center bottom}
     .logo img{height:36px}
+    /* mask 'meleleh' hero ikut memotong menu fullscreen; lepas saat menu terbuka */
+    .hero:has(.nav.open){-webkit-mask-image:none;mask-image:none}
     .nav{position:fixed;inset:0;z-index:50;padding:0;border-radius:0;background:#fff;
       --cx:calc(100% - var(--pad) - 24px);--cy:calc(var(--pad) + 24px);
       clip-path:circle(24px at var(--cx) var(--cy));
@@ -237,6 +240,163 @@
     animation:napas 7s ease-in-out infinite alternate}
   @keyframes napas{from{opacity:.75}to{opacity:1}}
   @media(prefers-reduced-motion:reduce){.fitur::before{animation:none}}
+  /* SECTION: Keamanan (30 / 70) */
+  .aman{padding:clamp(60px,8vw,120px) var(--pad);overflow:hidden}
+  .aman .wrap{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .aman h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(34px,4.4vw,54px)}
+  .aman .sub{margin-top:18px;color:#9aa1ad;font-size:16px;line-height:1.6;max-width:420px}
+  .nav-s{display:flex;gap:10px;margin-top:28px}
+  .nav-s button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:none;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .3s,opacity .3s,transform .45s var(--spring)}
+  .nav-s button:hover:not(:disabled){background:var(--pink)}.nav-s button:active{transform:scale(.92)}.nav-s button:disabled{opacity:.3;cursor:default}
+  .nav-s svg,.comp svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .nav-s svg{width:18px;height:18px}
+  .track-s{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px}
+  .track-s::-webkit-scrollbar{display:none}
+  .slide{position:relative;isolation:isolate;flex:0 0 min(380px,86%);height:470px;scroll-snap-align:start;display:flex;flex-direction:column;padding:52px 26px 50px}
+  .pane{position:relative;isolation:isolate;height:100%;display:flex;flex-direction:column;padding:52px 26px 50px;transform-origin:50% 50%;will-change:transform}
+  .slide{padding:0!important}
+  .pane>.shape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+  .shape path{fill:url(#cbg);stroke:url(#cline);stroke-width:1}
+  .shead{display:flex;align-items:baseline;gap:12px}
+  .num{font-size:22px;font-weight:500;letter-spacing:-.025em;color:var(--pink)}
+  .slide h3{font-size:22px;font-weight:500;letter-spacing:-.025em}
+  .slide p{margin-top:10px;min-height:48px;color:#8b929e;font-size:15px;line-height:1.55}
+  .comp{position:relative;isolation:isolate;flex:1;margin-top:22px;border-radius:18px;background:linear-gradient(180deg,#101217,#0a0b0e 55%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center}
+  .comp::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(55% 90px at var(--mx,50%) 0,rgba(255,205,222,.85),rgba(224,112,154,.4) 40%,rgba(201,88,127,.12) 70%,transparent),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .comp::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(45% 60px at var(--mx,50%) 0,rgba(255,214,228,0.220) 0%,rgba(255,214,228,0.213) 10%,rgba(255,214,228,0.195) 20%,rgba(255,214,228,0.166) 30%,rgba(255,214,228,0.130) 40%,rgba(255,214,228,0.093) 50%,rgba(255,214,228,0.058) 60%,rgba(255,214,228,0.029) 70%,rgba(255,214,228,0.010) 80%,rgba(255,214,228,0.002) 90%,rgba(255,214,228,0.000) 100%),
+      radial-gradient(75% 130px at var(--mx,50%) 0,rgba(224,112,154,0.300) 0%,rgba(224,112,154,0.291) 10%,rgba(224,112,154,0.265) 20%,rgba(224,112,154,0.226) 30%,rgba(224,112,154,0.178) 40%,rgba(224,112,154,0.127) 50%,rgba(224,112,154,0.079) 60%,rgba(224,112,154,0.040) 70%,rgba(224,112,154,0.014) 80%,rgba(224,112,154,0.002) 90%,rgba(224,112,154,0.000) 100%),
+      radial-gradient(110% 240px at var(--mx,50%) 0,rgba(201,88,127,0.160) 0%,rgba(201,88,127,0.155) 10%,rgba(201,88,127,0.142) 20%,rgba(201,88,127,0.121) 30%,rgba(201,88,127,0.095) 40%,rgba(201,88,127,0.068) 50%,rgba(201,88,127,0.042) 60%,rgba(201,88,127,0.021) 70%,rgba(201,88,127,0.007) 80%,rgba(201,88,127,0.001) 90%,rgba(201,88,127,0.000) 100%)}
+  .comp .big{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;color:var(--pink-soft);border:1px solid rgba(201,88,127,.4);box-shadow:0 0 0 12px rgba(201,88,127,.08)}
+  .comp .big svg{width:32px;height:32px;stroke-width:1.7}
+  .comp b{font-size:15px;font-weight:500;margin-top:8px}.comp small{font-size:12px;color:#8b929e}
+  @media(max-width:860px){.aman .wrap{grid-template-columns:minmax(0,1fr)}.slide{height:450px}.nav-s{margin-top:20px}}
+
+  /* SECTION: Cara mulai (gelombang lagu + beam) */
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .mulai{padding:clamp(40px,6vw,90px) var(--pad) clamp(70px,9vw,130px);overflow:hidden}
+  .mulai .fhead{margin-top:clamp(40px,6vw,72px)}
+  .mulai h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(32px,4.6vw,54px);max-width:760px}
+  .mulai h2 em{font-style:normal;color:var(--pink)}
+  .lw{container-type:inline-size;max-width:1200px;margin:0 auto}
+  .langkah{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto 12.5cqw}
+  .gel{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;position:relative;z-index:0}
+  .gel-h{grid-row:2;grid-column:1/-1}.gel-v{display:none}
+  .gel .base{fill:none;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+  .gel .glow{animation:napas 5s ease-in-out infinite alternate}
+  .gel .beam,.gel .beam2{fill:none;stroke-linecap:round;stroke-dasharray:6 194;stroke-dashoffset:6;animation:beam 3.2s cubic-bezier(.45,0,.35,1) infinite}
+  .gel .beam{stroke:var(--pink-soft);stroke-width:2.2}
+  .gel .beam2{stroke:#e0709a;stroke-width:8;opacity:.55}
+  @keyframes beam{0%{stroke-dashoffset:6}30%,100%{stroke-dashoffset:-100}}
+  .stp{position:relative;z-index:1;grid-column:var(--c);grid-row:1/span 2;display:grid;grid-template-rows:subgrid;justify-items:center;text-align:center}
+  .teks{padding:0 12px;margin-bottom:clamp(20px,3cqw,36px)}
+  .teks h3{font-weight:500;font-size:clamp(18px,2.1cqw,26px);letter-spacing:-.025em}
+  .teks p{margin:8px auto 0;max-width:280px;color:#8b929e;font-size:15px;line-height:1.55}
+  .area{position:relative;width:100%}
+  /* card angka: sama dengan card Fitur (gradasi, border shading, cahaya dari atas) */
+  .nomor{position:absolute;left:50%;top:34.7%;transform:translateX(-50%);width:6cqw;min-width:44px;aspect-ratio:1;border-radius:50%;isolation:isolate;overflow:hidden;
+    display:grid;place-items:center;font-size:max(16px,2.4cqw);font-weight:500;letter-spacing:-.025em;color:var(--pink-soft);
+    background:linear-gradient(180deg,#101217,#0a0b0e 55%)}
+  .nomor::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:radial-gradient(60% 40px at 50% 0,rgba(255,205,222,.85),rgba(224,112,154,.4) 40%,rgba(201,88,127,.12) 70%,transparent),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .nomor::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(70% 36px at 50% 0,rgba(255,214,228,.22),transparent),radial-gradient(100% 60px at 50% 0,rgba(224,112,154,.3),rgba(224,112,154,.08) 60%,transparent),radial-gradient(130% 90px at 50% 0,rgba(201,88,127,.16),transparent)}
+  .langkah.rv:not(.in) .stp{opacity:0;transform:translateY(28px)}
+  .stp{transition:transform .9s var(--spring),opacity .5s ease;transition-delay:calc(var(--i)*140ms)}
+  @media(max-width:820px){
+    .mulai{padding-left:0;padding-right:0}
+    .mulai{display:flex;flex-direction:column}
+    .mulai .fhead{order:-1;margin:0 0 40px;padding:0 var(--pad)}
+    .lw{width:100%;padding-right:var(--pad)}
+    .langkah{grid-template-columns:92px 1fr;grid-template-rows:repeat(3,150px)}
+    .gel-h{display:none}.gel-v{display:block;grid-column:1;grid-row:1/-1}
+    .stp{grid-column:1/-1;grid-row:var(--r);grid-template-columns:subgrid;grid-template-rows:none;justify-items:stretch;text-align:left}
+    .area{grid-column:1;grid-row:1}
+    .nomor{left:45%;top:50%;transform:translate(-50%,-50%);width:50px;min-width:0;font-size:18px}
+    .teks{grid-column:2;grid-row:1;align-self:center;position:relative;margin:0;padding:0 0 0 14px}
+    .teks h3{font-size:20px}
+    .teks p{margin:8px 0 0}
+  }
+  @media(prefers-reduced-motion:reduce){.gel .beam,.gel .beam2{animation:none;opacity:0}.gel .glow{animation:none}.stp{transition:none}}
+
+  /* SECTION: Releases (card rilis terbaru) */
+  .rilis{padding:clamp(40px,6vw,90px) var(--pad) clamp(80px,10vw,140px);overflow:hidden}
+  .rl{position:relative;max-width:none;margin:0 auto}
+  .rilis{padding-left:0;padding-right:0}
+  /* jaring jaringan (node & garis) di belakang card; memudar ke semua sisi supaya tidak terpotong di batas section */
+  .rilis{position:relative;isolation:isolate}
+  .rilis .web .bt,.rilis .web .bh{stroke-dasharray:16 184;stroke-dashoffset:16;animation:bmt 6s cubic-bezier(.4,0,.3,1) infinite}
+  .rilis .web .bt{stroke:#e0709a;stroke-width:1.6;opacity:.55}
+  .rilis .web .bh{stroke:#ffe3ee;stroke-width:2.1;stroke-dasharray:3 197;stroke-dashoffset:3;animation-name:bmh}
+  @keyframes bmt{0%{stroke-dashoffset:16}45%,100%{stroke-dashoffset:-100}}
+  @keyframes bmh{0%{stroke-dashoffset:3}45%,100%{stroke-dashoffset:-113}}
+  .rilis .web .pl{fill:none;stroke:#ffcdde;stroke-width:1;transform-box:fill-box;transform-origin:center;animation:pl 3.8s ease-out infinite}
+  @keyframes pl{0%{transform:scale(.5);opacity:.7}100%{transform:scale(2.4);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.rilis .web .bt,.rilis .web .bh{animation:none;opacity:0}.rilis .web .pl{animation:none;opacity:.25}}
+  .rilis .web{position:absolute;left:50%;top:0;width:min(1500px,150%);height:100%;transform:translateX(-50%);z-index:-1;pointer-events:none;
+    -webkit-mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.6) 62%,transparent 98%),linear-gradient(transparent 0,rgba(0,0,0,.55) 14%,#000 30%,#000 72%,transparent 100%);
+    mask-image:radial-gradient(closest-side,#000 30%,rgba(0,0,0,.6) 62%,transparent 98%),linear-gradient(transparent 0,rgba(0,0,0,.55) 14%,#000 30%,#000 72%,transparent 100%);
+    -webkit-mask-composite:source-in;mask-composite:intersect}
+  .kartu{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:340px;padding:72px clamp(22px,6vw,64px) 68px}
+  .kartu>.shape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+  .kartu h3{font-weight:700;letter-spacing:-.035em;line-height:1.05;font-size:clamp(30px,4.6vw,50px)}
+  .kartu h3 em{font-style:normal;font-weight:700;background:linear-gradient(90deg,#f6d3df,#e0709a 45%,#c9587f);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .kartu .shape path:first-of-type{fill:url(#kfade);stroke:url(#kline)}
+  .kartu .shape .glow{fill:url(#rg);stroke:none}
+  .kartu .shape .lite{fill:none;stroke:url(#rl2);stroke-width:1.2}
+  .kartu p{margin-top:14px;color:#8b929e;font-size:15px;line-height:1.55}
+  .kartu .btn{margin-top:34px;width:min(100%,420px)}
+  /* tombol Download di card rilis: pink, border shading putih (seperti card), ikon tanpa background */
+  .kartu .btn.primary{position:relative;isolation:isolate;width:auto;height:64px;padding:0 28px 0 32px;gap:14px;font-size:16px;font-weight:600;letter-spacing:-.015em;
+    color:#fff;text-shadow:none;box-shadow:none;border:0;
+    background:linear-gradient(180deg,#e58aab 0%,#c9587f 55%,#b34a70 100%);
+    transition:transform .45s var(--spring),filter .4s ease}
+  .kartu .btn.primary::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 50%,rgba(255,255,255,.06));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;transition:opacity .4s}
+  .kartu .btn.primary:hover{background:linear-gradient(180deg,#e58aab 0%,#c9587f 55%,#b34a70 100%);box-shadow:none;filter:brightness(1.08)}
+  .kartu .btn.primary .ico{width:auto;height:auto;color:#fff;background:none;border:0;box-shadow:none}
+  .kartu .aksi{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:34px;width:100%}
+  .kartu .aksi .btn{margin-top:0}
+  /* tombol sekunder: hitam, border shading putih */
+  .kartu .btn.ghost{position:relative;isolation:isolate;width:auto;height:64px;padding:0 28px 0 32px;gap:14px;font-size:16px;font-weight:600;letter-spacing:-.015em;
+    color:#fff;background:linear-gradient(180deg,#171a21,#0a0b0e);border:0;box-shadow:none;backdrop-filter:none;transition:transform .45s var(--spring),background .4s ease}
+  .kartu .btn.ghost::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.07) 50%,rgba(255,255,255,.03));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .kartu .btn.ghost:hover{background:linear-gradient(180deg,#1d2028,#0d0f13)}
+  .kartu .btn.ghost .ico{width:auto;height:auto;background:none;color:#fff}
+  .kartu .btn.ghost .ico svg{width:20px;height:20px;stroke-width:2.1;transition:transform .5s var(--spring)}
+  .kartu .btn.ghost:hover .ico svg{transform:translate(2px,-2px)}
+  .kartu .btn.primary .ico svg{width:20px;height:20px;stroke-width:2.1;transition:transform .5s var(--spring)}
+  .kartu .btn.primary:hover .ico svg{transform:translateY(2px)}
+  .kartu .note{margin-top:18px;font-size:12.5px;letter-spacing:.04em;color:#8b929e}
+
+  /* SECTION: FAQ (tertutup = kartu biasa, terbuka = chat bubble) */
+  .faq{padding:clamp(40px,6vw,90px) var(--pad) clamp(80px,10vw,140px)}
+  .faq .wrap{max-width:860px;margin:0 auto}
+  .faq h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(34px,5vw,60px)}
+  .faq h2 em{font-style:normal;color:var(--pink)}
+  .qlist{display:flex;flex-direction:column;gap:12px;margin-top:clamp(32px,5vw,56px)}
+  .qa{position:relative;isolation:isolate}
+  .qa .shape path{stroke:url(#qline)}
+  .qa>.shape{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible;pointer-events:none}
+  .q{width:100%;min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;background:none;border:0;color:#fff;cursor:pointer;
+    font:500 18px/1.35 "Inter",system-ui,sans-serif;letter-spacing:-.02em;text-align:left;-webkit-tap-highlight-color:transparent;
+    padding:0 26px 0 26px}
+  .q:focus-visible{outline:2px solid var(--pink);outline-offset:-4px;border-radius:22px}
+  .pm{position:relative;flex:none;width:22px;height:22px;transition:transform .6s var(--spring)}
+  .pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:var(--pink-soft)}
+  .pm::after{transform:rotate(90deg)}
+  .qa.open .pm{transform:rotate(135deg)}
+  .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .75s cubic-bezier(.22,1,.36,1)}
+  .qa.open .a{grid-template-rows:1fr}
+  .a>div{min-height:0;overflow:hidden;visibility:hidden;transition:visibility 0s .75s}
+  .qa.open .a>div{visibility:visible;transition-delay:0s}
+  .a p{margin:0;max-width:640px;padding:2px 26px 58px 26px;color:#8b929e;font-size:15px;line-height:1.65}
+  .a a{color:var(--pink-soft);text-decoration:underline;text-underline-offset:3px}
+  @media(prefers-reduced-motion:reduce){.a,.a>div,.pm{transition-duration:.01s!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
@@ -258,8 +418,9 @@
           </g></svg></span>
         <a class="link active" href="#top" style="--i:0">Home</a>
         <a class="link" href="#fitur" style="--i:1">Fitur</a>
-        <a class="link" href="#suasana" style="--i:2">Suasana</a>
+        <a class="link" href="#mulai" style="--i:2">Cara mulai</a>
         <a class="link" href="#releases" style="--i:3">Releases</a>
+        <a class="link" href="#faq" style="--i:4">FAQ</a>
       </div>
       <div class="menu-foot">
         <a href="#" class="btn primary"><span>Download Porch</span><i class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></i></a>
@@ -324,6 +485,158 @@
         <div class="chead"><span class="cico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span><h3>Dengar offline</h3></div>
         <div class="offline" aria-hidden="true"><div class="fold l"><i></i><span class="item file a"></span><span class="item file b"></span></div><div class="fold m"><i></i><span class="item disc"></span></div><div class="fold r"><i></i><span class="item ask"><b>?</b><b>?</b><b>?</b></span></div></div>
         <p>Favorit terunduh otomatis lewat WiFi atau data seluler, siap didengar kapan saja.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="aman" id="keamanan">
+  <div class="wrap">
+    <div>
+      <h2>Dengar dengan tenang.</h2>
+      <p class="sub">Tanpa akun, tanpa iklan, dan tanpa pengumpulan data. Tinggal buka, lalu putar musikmu.</p>
+      <div class="nav-s">
+        <button type="button" id="prev" aria-label="Sebelumnya"><svg viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></svg></button>
+        <button type="button" id="next" aria-label="Berikutnya"><svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+      <linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101217"/><stop offset=".55" stop-color="#0a0b0e"/></linearGradient>
+      <linearGradient id="cline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".45" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+    </defs></svg>
+    <div class="track-s" id="slider">
+      <article class="slide">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <div class="shead"><span class="num">01</span><h3>Tanpa akun</h3></div>
+        <p>Nggak perlu daftar atau login untuk mulai mendengarkan.</p>
+        <div class="comp"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/><path d="M4 4l16 16"/></svg></span><b>Langsung putar</b><small>Tidak ada formulir pendaftaran</small></div>
+      </article>
+      <article class="slide">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <div class="shead"><span class="num">02</span><h3>Tanpa iklan</h3></div>
+        <p>Musikmu jalan terus tanpa dipotong iklan.</p>
+        <div class="comp"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></span><b>Tanpa jeda iklan</b><small>Dari lagu pertama sampai terakhir</small></div>
+      </article>
+      <article class="slide">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <div class="shead"><span class="num">03</span><h3>Tersimpan di perangkat</h3></div>
+        <p>Favorit yang sudah terunduh bisa diputar tanpa internet.</p>
+        <div class="comp"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="3"/><path d="M12 8v7m-3-3 3 3 3-3"/></svg></span><b>Siap offline</b><small>Diunduh lewat WiFi atau data seluler</small></div>
+      </article>
+      <article class="slide">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <div class="shead"><span class="num">04</span><h3>Tanpa kumpul data</h3></div>
+        <p>Developer nggak mengambil datamu, dan nggak ada yang masuk ke database developer.</p>
+        <div class="comp"><span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.6 3 8.3 7 10 4-1.7 7-5.400 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Local-first</b><small>Datamu tetap di perangkatmu</small></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mulai" id="mulai" aria-labelledby="mulai-h">
+  <div class="lw">
+  <div class="langkah" id="langkah" role="list">
+    <svg class="gel gel-h" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gh" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="150"><stop offset="0" stop-color="#e0709a" stop-opacity=".42"/><stop offset=".5" stop-color="#c9587f" stop-opacity=".12"/><stop offset="1" stop-color="#c9587f" stop-opacity="0"/></linearGradient>
+        <filter id="ghb" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1300" height="400"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <path class="glow" d="M0 120 H50 C100 120 80 30 130 30 H270 C320 30 300 120 350 120 H450 C500 120 480 30 530 30 H670 C720 30 700 120 750 120 H850 C900 120 880 30 930 30 H1070 C1120 30 1100 120 1150 120 H1200 V150 H0 Z" fill="url(#gh)"/>
+      <path class="base" d="M0 120 H50 C100 120 80 30 130 30 H270 C320 30 300 120 350 120 H450 C500 120 480 30 530 30 H670 C720 30 700 120 750 120 H850 C900 120 880 30 930 30 H1070 C1120 30 1100 120 1150 120 H1200"/>
+      <path class="beam2" pathLength="100" filter="url(#ghb)" d="M0 120 H50 C100 120 80 30 130 30 H270 C320 30 300 120 350 120 H450 C500 120 480 30 530 30 H670 C720 30 700 120 750 120 H850 C900 120 880 30 930 30 H1070 C1120 30 1100 120 1150 120 H1200"/>
+      <path class="beam" pathLength="100" d="M0 120 H50 C100 120 80 30 130 30 H270 C320 30 300 120 350 120 H450 C500 120 480 30 530 30 H670 C720 30 700 120 750 120 H850 C900 120 880 30 930 30 H1070 C1120 30 1100 120 1150 120 H1200"/>
+    </svg>
+    <svg class="gel gel-v" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gv" gradientUnits="userSpaceOnUse" x1="90" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#e0709a" stop-opacity=".42"/><stop offset=".5" stop-color="#c9587f" stop-opacity=".12"/><stop offset="1" stop-color="#c9587f" stop-opacity="0"/></linearGradient>
+        <filter id="gvb" filterUnits="userSpaceOnUse" x="-40" y="-40" width="1300" height="400"><feGaussianBlur stdDeviation="4"/></filter>
+      </defs>
+      <path class="glow" d="M2 0 V10 C2 20 90 20 90 30 V70 C90 80 2 80 2 90 V110 C2 120 90 120 90 130 V170 C90 180 2 180 2 190 V210 C2 220 90 220 90 230 V270 C90 280 2 280 2 290 V300 H0 V0 Z" fill="url(#gv)"/>
+      <path class="base" d="M2 0 V10 C2 20 90 20 90 30 V70 C90 80 2 80 2 90 V110 C2 120 90 120 90 130 V170 C90 180 2 180 2 190 V210 C2 220 90 220 90 230 V270 C90 280 2 280 2 290 V300"/>
+      <path class="beam2" pathLength="100" filter="url(#gvb)" d="M2 0 V10 C2 20 90 20 90 30 V70 C90 80 2 80 2 90 V110 C2 120 90 120 90 130 V170 C90 180 2 180 2 190 V210 C2 220 90 220 90 230 V270 C90 280 2 280 2 290 V300"/>
+      <path class="beam" pathLength="100" d="M2 0 V10 C2 20 90 20 90 30 V70 C90 80 2 80 2 90 V110 C2 120 90 120 90 130 V170 C90 180 2 180 2 190 V210 C2 220 90 220 90 230 V270 C90 280 2 280 2 290 V300"/>
+    </svg>
+    <div class="stp" role="listitem" style="--i:0;--c:1;--r:1">
+      <div class="teks"><h3>Unduh Porch</h3><p>Ambil versi terbaru, gratis untuk Android.</p></div>
+      <div class="area"><span class="nomor">1</span></div>
+    </div>
+    <div class="stp" role="listitem" style="--i:1;--c:2;--r:2">
+      <div class="teks"><h3>Buka aplikasinya</h3><p>Nggak perlu daftar atau login, langsung masuk.</p></div>
+      <div class="area"><span class="nomor">2</span></div>
+    </div>
+    <div class="stp" role="listitem" style="--i:2;--c:3;--r:3">
+      <div class="teks"><h3>Cari &amp; putar</h3><p>Ketik judul lagu atau artis, lalu nikmati musikmu.</p></div>
+      <div class="area"><span class="nomor">3</span></div>
+    </div>
+  </div>
+  </div>
+  <div class="fhead">
+    <h2 id="mulai-h">Mulai dalam <em>tiga langkah.</em></h2>
+    <p>Dari unduh sampai lagu pertama terputar, nggak sampai satu menit.</p>
+  </div>
+</section>
+
+<section class="rilis" id="releases" aria-label="Rilis terbaru">
+  <svg class="web" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path fill="none" stroke="#e0709a" stroke-width="1" stroke-linecap="round" opacity=".3" d="M17.5 51.3L49.1 115.3M17.5 51.3L153.4 54.5M17.5 51.3L145.2 124.2M49.1 115.3L20.9 213.6M49.1 115.3L145.2 124.2M49.1 115.3L88.7 183.3M20.9 213.6L60.7 273.0M20.9 213.6L88.7 183.3M60.7 273.0L40.3 332.8M60.7 273.0L119.8 247.1M40.3 332.8L6.6 419.4M40.3 332.8L150.4 341.4M6.6 419.4L45.7 477.4M6.6 419.4L96.8 448.5M45.7 477.4L96.8 448.5M45.7 477.4L94.8 533.5M59.7 565.8L22.0 631.2M59.7 565.8L94.8 533.5M59.7 565.8L116.9 586.7M59.7 565.8L109.4 660.1M22.0 631.2L116.9 586.7M22.0 631.2L109.4 660.1M153.4 54.5L145.2 124.2M153.4 54.5L179.0 8.6M153.4 54.5L224.6 99.3M145.2 124.2L88.7 183.3M145.2 124.2L224.6 99.3M88.7 183.3L119.8 247.1M119.8 247.1L150.4 341.4M150.4 341.4L231.5 298.0M150.4 341.4L217.1 367.2M96.8 448.5L94.8 533.5M94.8 533.5L116.9 586.7M94.8 533.5L174.6 504.0M116.9 586.7L109.4 660.1M109.4 660.1L228.4 686.4M179.0 8.6L224.6 99.3M179.0 8.6L273.9 30.1M224.6 99.3L218.8 175.4M224.6 99.3L273.9 30.1M224.6 99.3L276.7 109.2M218.8 175.4L276.7 109.2M218.8 175.4L248.2 245.6M231.5 298.0L217.1 367.2M231.5 298.0L248.2 245.6M217.1 367.2L205.4 442.8M217.1 367.2L294.7 382.2M205.4 442.8L174.6 504.0M205.4 442.8L279.7 427.2M174.6 504.0L222.0 563.8M222.0 563.8L283.4 521.8M222.0 563.8L261.3 590.4M228.4 686.4L261.3 590.4M228.4 686.4L283.8 669.1M273.9 30.1L276.7 109.2M273.9 30.1L338.5 17.3M276.7 109.2L338.5 17.3M276.7 109.2L349.8 144.6M313.3 187.0L248.2 245.6M313.3 187.0L349.8 144.6M313.3 187.0L349.7 200.8M313.3 187.0L347.0 246.3M248.2 245.6L347.0 246.3M294.7 382.2L279.7 427.2M294.7 382.2L330.8 370.5M279.7 427.2L330.8 370.5M283.4 521.8L261.3 590.4M283.4 521.8L372.3 517.0M261.3 590.4L283.8 669.1M283.8 669.1L353.8 693.1M338.5 17.3L349.8 144.6M349.8 144.6L349.7 200.8M349.7 200.8L347.0 246.3M349.7 200.8L431.6 177.9M330.8 370.5L378.6 419.6M330.8 370.5L411.1 369.9M378.6 419.6L411.1 369.9M378.6 419.6L458.4 426.7M372.3 517.0L386.8 613.3M372.3 517.0L423.7 569.6M386.8 613.3L353.8 693.1M386.8 613.3L423.7 569.6M386.8 613.3L434.6 639.6M353.8 693.1L434.6 639.6M471.0 44.8L465.7 116.1M471.0 44.8L491.1 28.3M471.0 44.8L546.8 148.3M465.7 116.1L431.6 177.9M465.7 116.1L491.1 28.3M465.7 116.1L546.8 148.3M431.6 177.9L465.3 250.2M465.3 250.2L536.5 193.1M465.3 250.2L503.3 302.2M411.1 369.9L458.4 426.7M458.4 426.7L462.6 476.3M458.4 426.7L488.3 409.0M462.6 476.3L488.3 409.0M462.6 476.3L542.7 524.8M423.7 569.6L434.6 639.6M434.6 639.6L515.0 666.4M491.1 28.3L546.8 148.3M546.8 148.3L536.5 193.1M546.8 148.3L602.3 102.0M546.8 148.3L618.0 162.4M536.5 193.1L618.0 162.4M503.3 302.2L521.7 364.9M503.3 302.2L568.0 356.1M521.7 364.9L488.3 409.0M521.7 364.9L568.0 356.1M542.7 524.8L545.6 590.0M542.7 524.8L605.7 489.7M545.6 590.0L515.0 666.4M545.6 590.0L593.7 613.3M515.0 666.4L593.7 613.3M623.5 26.3L602.3 102.0M623.5 26.3L652.8 12.4M623.5 26.3L648.1 113.2M602.3 102.0L618.0 162.4M602.3 102.0L652.8 12.4M602.3 102.0L648.1 113.2M618.0 162.4L648.1 113.2M618.0 162.4L655.9 218.4M612.5 301.9L568.0 356.1M612.5 301.9L655.9 218.4M612.5 301.9L682.6 338.5M609.7 450.8L605.7 489.7M609.7 450.8L679.6 409.5M609.7 450.8L657.6 484.9M605.7 489.7L657.6 484.9M593.7 613.3L627.3 637.2M593.7 613.3L671.8 597.1M593.7 613.3L683.4 631.5M627.3 637.2L671.8 597.1M627.3 637.2L683.4 631.5M652.8 12.4L648.1 113.2M655.9 218.4L690.4 247.8M655.9 218.4L726.9 192.1M690.4 247.8L726.9 192.1M690.4 247.8L730.7 289.5M682.6 338.5L679.6 409.5M682.6 338.5L730.7 289.5M682.6 338.5L738.2 363.8M679.6 409.5L657.6 484.9M679.6 409.5L738.2 363.8M679.6 409.5L743.4 440.6M657.6 484.9L747.5 475.6M671.8 597.1L683.4 631.5M671.8 597.1L752.5 570.9M683.4 631.5L786.9 647.7M774.2 63.3L778.4 135.7M774.2 63.3L840.2 42.1M774.2 63.3L870.1 90.4M778.4 135.7L726.9 192.1M778.4 135.7L846.8 195.0M730.7 289.5L738.2 363.8M738.2 363.8L743.4 440.6M738.2 363.8L827.2 363.0M743.4 440.6L747.5 475.6M747.5 475.6L810.7 526.1M752.5 570.9L786.9 647.7M752.5 570.9L810.7 526.1M786.9 647.7L827.8 693.3M840.2 42.1L870.1 90.4M840.2 42.1L893.6 11.2M870.1 90.4L893.6 11.2M870.1 90.4L891.3 137.2M846.8 195.0L891.3 137.2M846.8 195.0L937.5 191.1M846.8 195.0L928.2 240.8M855.8 302.7L827.2 363.0M855.8 302.7L928.2 240.8M855.8 302.7L929.7 346.3M827.2 363.0L841.7 431.7M841.7 431.7L921.2 420.6M841.7 431.7L913.4 487.6M810.7 526.1L872.0 573.9M810.7 526.1L889.7 579.0M872.0 573.9L827.8 693.3M872.0 573.9L913.4 487.6M872.0 573.9L889.7 579.0M872.0 573.9L903.0 674.5M827.8 693.3L903.0 674.5M893.6 11.2L891.3 137.2M891.3 137.2L937.5 191.1M937.5 191.1L928.2 240.8M937.5 191.1L992.3 193.6M928.2 240.8L992.3 193.6M929.7 346.3L921.2 420.6M929.7 346.3L1008.9 302.5M929.7 346.3L972.1 348.7M921.2 420.6L913.4 487.6M921.2 420.6L972.1 348.7M921.2 420.6L999.5 442.0M913.4 487.6L889.7 579.0M889.7 579.0L903.0 674.5M903.0 674.5L1011.3 684.6M1021.3 53.5L997.0 99.4M1021.3 53.5L1093.4 50.8M1021.3 53.5L1062.9 143.9M997.0 99.4L992.3 193.6M997.0 99.4L1062.9 143.9M992.3 193.6L1072.3 201.9M1008.9 302.5L972.1 348.7M1008.9 302.5L1101.8 302.5M999.5 442.0L1067.4 415.5M999.5 442.0L1072.7 482.4M1026.2 523.8L1008.5 600.2M1026.2 523.8L1072.7 482.4M1026.2 523.8L1083.6 555.9M1008.5 600.2L1011.3 684.6M1008.5 600.2L1083.6 555.9M1008.5 600.2L1066.7 690.1M1011.3 684.6L1066.7 690.1M1093.4 50.8L1062.9 143.9M1093.4 50.8L1176.3 36.4M1062.9 143.9L1072.3 201.9M1062.9 143.9L1133.7 146.5M1072.3 201.9L1133.7 146.5M1072.3 201.9L1173.7 175.2M1101.8 302.5L1112.9 317.8M1101.8 302.5L1148.9 281.5M1101.8 302.5L1172.2 334.4M1112.9 317.8L1067.4 415.5M1112.9 317.8L1148.9 281.5M1112.9 317.8L1172.2 334.4M1067.4 415.5L1072.7 482.4M1067.4 415.5L1190.3 416.2M1072.7 482.4L1083.6 555.9M1072.7 482.4L1143.5 528.1M1083.6 555.9L1143.5 528.1M1083.6 555.9L1136.7 595.2M1083.6 555.9L1139.8 667.5M1066.7 690.1L1139.8 667.5M1176.3 36.4L1133.7 146.5M1176.3 36.4L1173.7 175.2M1133.7 146.5L1173.7 175.2M1173.7 175.2L1148.9 281.5M1148.9 281.5L1172.2 334.4M1172.2 334.4L1190.3 416.2M1190.3 416.2L1143.5 528.1M1143.5 528.1L1136.7 595.2M1136.7 595.2L1139.8 667.5"/><path fill="none" stroke="#e0709a" stroke-width="1" stroke-dasharray="2 7" stroke-linecap="round" opacity=".32" d="M224.6 99.3L330.8 370.5M1083.6 555.9L872.0 573.9M546.8 148.3L679.6 409.5M593.7 613.3L679.6 409.5M872.0 573.9L1083.6 555.9M94.8 533.5L261.3 590.4M679.6 409.5L593.7 613.3M1062.9 143.9L891.3 137.2M891.3 137.2L1062.9 143.9M330.8 370.5L261.3 590.4M261.3 590.4L94.8 533.5M929.7 346.3L891.3 137.2"/><g fill="#ffcdde"><circle cx="17.5" cy="51.3" r="2.2" opacity="0.65"/><circle cx="49.1" cy="115.3" r="2.6" opacity="0.35"/><circle cx="20.9" cy="213.6" r="2.6" opacity="0.5"/><circle cx="60.7" cy="273.0" r="2.6" opacity="0.5"/><circle cx="40.3" cy="332.8" r="2.6" opacity="0.65"/><circle cx="6.6" cy="419.4" r="2.2" opacity="0.65"/><circle cx="45.7" cy="477.4" r="1.8" opacity="0.65"/><circle cx="59.7" cy="565.8" r="2.6" opacity="0.65"/><circle cx="22.0" cy="631.2" r="2.2" opacity="0.35"/><circle cx="153.4" cy="54.5" r="1.8" opacity="0.35"/><circle cx="145.2" cy="124.2" r="1.6" opacity="0.5"/><circle cx="88.7" cy="183.3" r="2.2" opacity="0.35"/><circle cx="119.8" cy="247.1" r="1.6" opacity="0.65"/><circle cx="150.4" cy="341.4" r="1.6" opacity="0.5"/><circle cx="96.8" cy="448.5" r="2.6" opacity="0.65"/><circle cx="116.9" cy="586.7" r="2.6" opacity="0.35"/><circle cx="109.4" cy="660.1" r="1.6" opacity="0.65"/><circle cx="179.0" cy="8.6" r="1.8" opacity="0.35"/><circle cx="218.8" cy="175.4" r="2.2" opacity="0.35"/><circle cx="231.5" cy="298.0" r="2.6" opacity="0.5"/><circle cx="217.1" cy="367.2" r="1.6" opacity="0.5"/><circle cx="205.4" cy="442.8" r="1.8" opacity="0.35"/><circle cx="174.6" cy="504.0" r="2.6" opacity="0.65"/><circle cx="222.0" cy="563.8" r="1.6" opacity="0.5"/><circle cx="228.4" cy="686.4" r="1.8" opacity="0.5"/><circle cx="273.9" cy="30.1" r="2.6" opacity="0.65"/><circle cx="276.7" cy="109.2" r="1.8" opacity="0.35"/><circle cx="313.3" cy="187.0" r="2.6" opacity="0.35"/><circle cx="248.2" cy="245.6" r="1.6" opacity="0.35"/><circle cx="294.7" cy="382.2" r="2.6" opacity="0.65"/><circle cx="279.7" cy="427.2" r="1.8" opacity="0.35"/><circle cx="283.4" cy="521.8" r="1.6" opacity="0.5"/><circle cx="283.8" cy="669.1" r="2.6" opacity="0.5"/><circle cx="338.5" cy="17.3" r="2.2" opacity="0.35"/><circle cx="349.8" cy="144.6" r="2.2" opacity="0.35"/><circle cx="349.7" cy="200.8" r="2.2" opacity="0.5"/><circle cx="347.0" cy="246.3" r="2.2" opacity="0.65"/><circle cx="378.6" cy="419.6" r="1.6" opacity="0.35"/><circle cx="372.3" cy="517.0" r="1.6" opacity="0.35"/><circle cx="386.8" cy="613.3" r="1.6" opacity="0.65"/><circle cx="353.8" cy="693.1" r="1.8" opacity="0.5"/><circle cx="471.0" cy="44.8" r="2.2" opacity="0.5"/><circle cx="465.7" cy="116.1" r="1.6" opacity="0.35"/><circle cx="431.6" cy="177.9" r="1.6" opacity="0.65"/><circle cx="465.3" cy="250.2" r="2.6" opacity="0.5"/><circle cx="411.1" cy="369.9" r="2.6" opacity="0.35"/><circle cx="458.4" cy="426.7" r="1.6" opacity="0.35"/><circle cx="462.6" cy="476.3" r="1.8" opacity="0.5"/><circle cx="423.7" cy="569.6" r="2.2" opacity="0.5"/><circle cx="434.6" cy="639.6" r="1.8" opacity="0.65"/><circle cx="491.1" cy="28.3" r="1.8" opacity="0.65"/><circle cx="536.5" cy="193.1" r="2.6" opacity="0.35"/><circle cx="503.3" cy="302.2" r="2.2" opacity="0.35"/><circle cx="521.7" cy="364.9" r="1.8" opacity="0.65"/><circle cx="488.3" cy="409.0" r="1.6" opacity="0.65"/><circle cx="542.7" cy="524.8" r="2.2" opacity="0.65"/><circle cx="545.6" cy="590.0" r="1.8" opacity="0.35"/><circle cx="515.0" cy="666.4" r="2.2" opacity="0.5"/><circle cx="623.5" cy="26.3" r="2.6" opacity="0.35"/><circle cx="602.3" cy="102.0" r="2.6" opacity="0.35"/><circle cx="618.0" cy="162.4" r="2.2" opacity="0.65"/><circle cx="612.5" cy="301.9" r="1.6" opacity="0.35"/><circle cx="568.0" cy="356.1" r="1.6" opacity="0.5"/><circle cx="609.7" cy="450.8" r="2.6" opacity="0.35"/><circle cx="605.7" cy="489.7" r="2.6" opacity="0.65"/><circle cx="627.3" cy="637.2" r="2.2" opacity="0.35"/><circle cx="652.8" cy="12.4" r="2.2" opacity="0.35"/><circle cx="648.1" cy="113.2" r="2.2" opacity="0.65"/><circle cx="655.9" cy="218.4" r="1.6" opacity="0.5"/><circle cx="690.4" cy="247.8" r="1.8" opacity="0.35"/><circle cx="682.6" cy="338.5" r="2.6" opacity="0.35"/><circle cx="657.6" cy="484.9" r="1.8" opacity="0.65"/><circle cx="671.8" cy="597.1" r="2.2" opacity="0.5"/><circle cx="683.4" cy="631.5" r="2.2" opacity="0.35"/><circle cx="774.2" cy="63.3" r="1.8" opacity="0.5"/><circle cx="778.4" cy="135.7" r="1.8" opacity="0.5"/><circle cx="726.9" cy="192.1" r="2.2" opacity="0.65"/><circle cx="730.7" cy="289.5" r="1.8" opacity="0.35"/><circle cx="738.2" cy="363.8" r="2.6" opacity="0.65"/><circle cx="743.4" cy="440.6" r="1.6" opacity="0.65"/><circle cx="747.5" cy="475.6" r="1.8" opacity="0.65"/><circle cx="752.5" cy="570.9" r="1.6" opacity="0.35"/><circle cx="786.9" cy="647.7" r="2.2" opacity="0.65"/><circle cx="840.2" cy="42.1" r="2.2" opacity="0.35"/><circle cx="870.1" cy="90.4" r="1.8" opacity="0.35"/><circle cx="846.8" cy="195.0" r="2.6" opacity="0.65"/><circle cx="855.8" cy="302.7" r="2.6" opacity="0.5"/><circle cx="827.2" cy="363.0" r="1.8" opacity="0.65"/><circle cx="841.7" cy="431.7" r="1.8" opacity="0.5"/><circle cx="810.7" cy="526.1" r="1.8" opacity="0.5"/><circle cx="827.8" cy="693.3" r="2.6" opacity="0.35"/><circle cx="893.6" cy="11.2" r="2.6" opacity="0.5"/><circle cx="937.5" cy="191.1" r="2.2" opacity="0.35"/><circle cx="928.2" cy="240.8" r="2.6" opacity="0.35"/><circle cx="921.2" cy="420.6" r="1.6" opacity="0.5"/><circle cx="913.4" cy="487.6" r="2.6" opacity="0.5"/><circle cx="889.7" cy="579.0" r="1.8" opacity="0.65"/><circle cx="903.0" cy="674.5" r="1.8" opacity="0.35"/><circle cx="1021.3" cy="53.5" r="2.6" opacity="0.35"/><circle cx="997.0" cy="99.4" r="2.6" opacity="0.35"/><circle cx="992.3" cy="193.6" r="1.6" opacity="0.65"/><circle cx="1008.9" cy="302.5" r="2.2" opacity="0.65"/><circle cx="972.1" cy="348.7" r="2.6" opacity="0.35"/><circle cx="999.5" cy="442.0" r="2.6" opacity="0.35"/><circle cx="1026.2" cy="523.8" r="2.6" opacity="0.65"/><circle cx="1008.5" cy="600.2" r="1.6" opacity="0.35"/><circle cx="1011.3" cy="684.6" r="2.2" opacity="0.35"/><circle cx="1093.4" cy="50.8" r="2.6" opacity="0.5"/><circle cx="1072.3" cy="201.9" r="2.6" opacity="0.5"/><circle cx="1101.8" cy="302.5" r="2.6" opacity="0.65"/><circle cx="1112.9" cy="317.8" r="2.6" opacity="0.65"/><circle cx="1067.4" cy="415.5" r="1.6" opacity="0.5"/><circle cx="1072.7" cy="482.4" r="1.6" opacity="0.5"/><circle cx="1066.7" cy="690.1" r="2.2" opacity="0.65"/><circle cx="1176.3" cy="36.4" r="2.6" opacity="0.35"/><circle cx="1133.7" cy="146.5" r="1.8" opacity="0.65"/><circle cx="1173.7" cy="175.2" r="2.2" opacity="0.35"/><circle cx="1148.9" cy="281.5" r="2.2" opacity="0.35"/><circle cx="1172.2" cy="334.4" r="1.8" opacity="0.35"/><circle cx="1190.3" cy="416.2" r="2.2" opacity="0.35"/><circle cx="1143.5" cy="528.1" r="2.2" opacity="0.65"/><circle cx="1136.7" cy="595.2" r="1.8" opacity="0.65"/><circle cx="1139.8" cy="667.5" r="1.8" opacity="0.35"/></g><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="bt" pathLength="100" d="M1062.9 143.9L1093.4 50.8L1176.3 36.4L1173.7 175.2L1148.9 281.5L1101.8 302.5" style="animation-duration:5.7s;animation-delay:-4.2s"/><path class="bh" pathLength="100" d="M1062.9 143.9L1093.4 50.8L1176.3 36.4L1173.7 175.2L1148.9 281.5L1101.8 302.5" style="animation-duration:5.7s;animation-delay:-4.2s"/><path class="bt" pathLength="100" d="M810.7 526.1L752.5 570.9L671.8 597.1L593.7 613.3" style="animation-duration:5.8s;animation-delay:-6.3s"/><path class="bh" pathLength="100" d="M810.7 526.1L752.5 570.9L671.8 597.1L593.7 613.3" style="animation-duration:5.8s;animation-delay:-6.3s"/><path class="bt" pathLength="100" d="M1062.9 143.9L1021.3 53.5L997.0 99.4L992.3 193.6L937.5 191.1L891.3 137.2L893.6 11.2" style="animation-duration:6.3s;animation-delay:-8.3s"/><path class="bh" pathLength="100" d="M1062.9 143.9L1021.3 53.5L997.0 99.4L992.3 193.6L937.5 191.1L891.3 137.2L893.6 11.2" style="animation-duration:6.3s;animation-delay:-8.3s"/><path class="bt" pathLength="100" d="M827.2 363.0L738.2 363.8L730.7 289.5L690.4 247.8" style="animation-duration:7.7s;animation-delay:-1.8s"/><path class="bh" pathLength="100" d="M827.2 363.0L738.2 363.8L730.7 289.5L690.4 247.8" style="animation-duration:7.7s;animation-delay:-1.8s"/><path class="bt" pathLength="100" d="M593.7 613.3L545.6 590.0L515.0 666.4L434.6 639.6L353.8 693.1L386.8 613.3L423.7 569.6" style="animation-duration:7.3s;animation-delay:-1.8s"/><path class="bh" pathLength="100" d="M593.7 613.3L545.6 590.0L515.0 666.4L434.6 639.6L353.8 693.1L386.8 613.3L423.7 569.6" style="animation-duration:7.3s;animation-delay:-1.8s"/><path class="bt" pathLength="100" d="M150.4 341.4L231.5 298.0L248.2 245.6L218.8 175.4L276.7 109.2L273.9 30.1L338.5 17.3" style="animation-duration:6.0s;animation-delay:-8.2s"/><path class="bh" pathLength="100" d="M150.4 341.4L231.5 298.0L248.2 245.6L218.8 175.4L276.7 109.2L273.9 30.1L338.5 17.3" style="animation-duration:6.0s;animation-delay:-8.2s"/><path class="bt" pathLength="100" d="M1083.6 555.9L1136.7 595.2L1143.5 528.1L1072.7 482.4" style="animation-duration:5.7s;animation-delay:-8.0s"/><path class="bh" pathLength="100" d="M1083.6 555.9L1136.7 595.2L1143.5 528.1L1072.7 482.4" style="animation-duration:5.7s;animation-delay:-8.0s"/><path class="bt" pathLength="100" d="M338.5 17.3L349.8 144.6L313.3 187.0L347.0 246.3" style="animation-duration:6.2s;animation-delay:-8.3s"/><path class="bh" pathLength="100" d="M338.5 17.3L349.8 144.6L313.3 187.0L347.0 246.3" style="animation-duration:6.2s;animation-delay:-8.3s"/><path class="bt" pathLength="100" d="M679.6 409.5L743.4 440.6L738.2 363.8L827.2 363.0" style="animation-duration:7.2s;animation-delay:-6.3s"/><path class="bh" pathLength="100" d="M679.6 409.5L743.4 440.6L738.2 363.8L827.2 363.0" style="animation-duration:7.2s;animation-delay:-6.3s"/><path class="bt" pathLength="100" d="M349.8 144.6L313.3 187.0L349.7 200.8L431.6 177.9L465.3 250.2" style="animation-duration:7.1s;animation-delay:-6.6s"/><path class="bh" pathLength="100" d="M349.8 144.6L313.3 187.0L349.7 200.8L431.6 177.9L465.3 250.2" style="animation-duration:7.1s;animation-delay:-6.6s"/><path class="bt" pathLength="100" d="M330.8 370.5L378.6 419.6L458.4 426.7L411.1 369.9" style="animation-duration:5.1s;animation-delay:-4.5s"/><path class="bh" pathLength="100" d="M330.8 370.5L378.6 419.6L458.4 426.7L411.1 369.9" style="animation-duration:5.1s;animation-delay:-4.5s"/><path class="bt" pathLength="100" d="M1026.2 523.8L1072.7 482.4L1143.5 528.1L1083.6 555.9L1136.7 595.2L1139.8 667.5" style="animation-duration:6.1s;animation-delay:-3.6s"/><path class="bh" pathLength="100" d="M1026.2 523.8L1072.7 482.4L1143.5 528.1L1083.6 555.9L1136.7 595.2L1139.8 667.5" style="animation-duration:6.1s;animation-delay:-3.6s"/><path class="bt" pathLength="100" d="M330.8 370.5L279.7 427.2L205.4 442.8L217.1 367.2" style="animation-duration:6.0s;animation-delay:-1.9s"/><path class="bh" pathLength="100" d="M330.8 370.5L279.7 427.2L205.4 442.8L217.1 367.2" style="animation-duration:6.0s;animation-delay:-1.9s"/><path class="bt" pathLength="100" d="M690.4 247.8L726.9 192.1L778.4 135.7L846.8 195.0L928.2 240.8L992.3 193.6" style="animation-duration:4.9s;animation-delay:-7.1s"/><path class="bh" pathLength="100" d="M690.4 247.8L726.9 192.1L778.4 135.7L846.8 195.0L928.2 240.8L992.3 193.6" style="animation-duration:4.9s;animation-delay:-7.1s"/><path class="bt" pathLength="100" d="M224.6 99.3L145.2 124.2L17.5 51.3L49.1 115.3L88.7 183.3L20.9 213.6L60.7 273.0" style="animation-duration:6.0s;animation-delay:-2.1s"/><path class="bh" pathLength="100" d="M224.6 99.3L145.2 124.2L17.5 51.3L49.1 115.3L88.7 183.3L20.9 213.6L60.7 273.0" style="animation-duration:6.0s;animation-delay:-2.1s"/><path class="bt" pathLength="100" d="M593.7 613.3L683.4 631.5L786.9 647.7L752.5 570.9L810.7 526.1L872.0 573.9" style="animation-duration:6.9s;animation-delay:-7.9s"/><path class="bh" pathLength="100" d="M593.7 613.3L683.4 631.5L786.9 647.7L752.5 570.9L810.7 526.1L872.0 573.9" style="animation-duration:6.9s;animation-delay:-7.9s"/><path class="bt" pathLength="100" d="M224.6 99.3L153.4 54.5L17.5 51.3L49.1 115.3" style="animation-duration:8.0s;animation-delay:-5.5s"/><path class="bh" pathLength="100" d="M224.6 99.3L153.4 54.5L17.5 51.3L49.1 115.3" style="animation-duration:8.0s;animation-delay:-5.5s"/><path class="bt" pathLength="100" d="M224.6 99.3L179.0 8.6L153.4 54.5L145.2 124.2" style="animation-duration:7.3s;animation-delay:-2.6s"/><path class="bh" pathLength="100" d="M224.6 99.3L179.0 8.6L153.4 54.5L145.2 124.2" style="animation-duration:7.3s;animation-delay:-2.6s"/></g><g><g transform="translate(224.6 99.3)"><circle class="pl" r="9" style="animation-delay:0.0s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(1083.6 555.9)"><circle class="pl" r="9" style="animation-delay:-0.7s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(546.8 148.3)"><circle class="pl" r="9" style="animation-delay:-1.4s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(593.7 613.3)"><circle class="pl" r="9" style="animation-delay:-2.1s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(872.0 573.9)"><circle class="pl" r="9" style="animation-delay:-2.8s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(94.8 533.5)"><circle class="pl" r="9" style="animation-delay:-3.5s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(679.6 409.5)"><circle class="pl" r="9" style="animation-delay:-4.2s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(1062.9 143.9)"><circle class="pl" r="9" style="animation-delay:-4.9s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(891.3 137.2)"><circle class="pl" r="9" style="animation-delay:-5.6s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(330.8 370.5)"><circle class="pl" r="9" style="animation-delay:-6.3s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(261.3 590.4)"><circle class="pl" r="9" style="animation-delay:-7.0s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g><g transform="translate(929.7 346.3)"><circle class="pl" r="9" style="animation-delay:-7.7s"/><circle r="4.2" fill="#ffcdde" opacity=".85"/><circle r="1.6" fill="#fff"/></g></g></svg>
+  <div class="rl">
+    <article class="kartu">
+      <svg class="shape" aria-hidden="true">
+        <defs>
+          <linearGradient id="kline" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".4" stop-color="#fff" stop-opacity=".05"/><stop offset=".75" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <linearGradient id="kfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101217"/><stop offset=".1" stop-color="#0a0b0e"/><stop offset="1" stop-color="#0a0b0e" stop-opacity="0"/></linearGradient>
+          <radialGradient id="rg" cx=".5" cy="0" r=".6"><stop offset="0" stop-color="#e0709a" stop-opacity=".34"/><stop offset=".5" stop-color="#c9587f" stop-opacity=".12"/><stop offset="1" stop-color="#c9587f" stop-opacity="0"/></radialGradient>
+          <radialGradient id="rl2" cx=".5" cy="0" r=".5"><stop offset="0" stop-color="#ffcdde" stop-opacity=".9"/><stop offset=".4" stop-color="#e0709a" stop-opacity=".45"/><stop offset=".8" stop-color="#fff" stop-opacity=".06"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path/><path class="glow"/><path class="lite"/>
+      </svg>
+      <h3>Porch <em>v0.2.0</em></h3>
+      <p>Rilis terbaru untuk Android, gratis dan tanpa iklan.</p>
+      <div class="aksi">
+        <a href="#" class="btn primary"><span>Download Porch</span><i class="ico"><svg viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></i></a>
+        <a href="https://github.com/FM-Florka/porch-releases/releases" class="btn ghost" target="_blank" rel="noopener"><span>Lihat arsip lainnya</span><i class="ico"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></i></a>
+      </div>
+      <small class="note">Gratis · Android · Tanpa iklan</small>
+    </article>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="qline" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="82"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".5" stop-color="#fff" stop-opacity=".11"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs></svg>
+  <div class="wrap">
+    <div class="fhead">
+      <h2 id="faq-h">Masih <em>penasaran?</em></h2>
+      <p>Jawaban singkat untuk hal-hal yang paling sering ditanyakan.</p>
+    </div>
+    <div class="qlist" id="faqlist">
+      <article class="qa open">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q1" aria-expanded="true" aria-controls="a1"><span>Apakah Porch benar-benar gratis?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Ya. Porch gratis dipakai, tanpa iklan, tanpa langganan, dan tanpa akun.</p></div></div>
+      </article>
+      <article class="qa">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q2" aria-expanded="false" aria-controls="a2"><span>Apakah perlu daftar atau login?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Tidak perlu. Buka aplikasinya, ketik judul lagu atau nama artis, lalu langsung putar.</p></div></div>
+      </article>
+      <article class="qa">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q3" aria-expanded="false" aria-controls="a3"><span>Apakah Porch mengumpulkan data saya?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>Tidak. Developer tidak mengambil datamu, dan tidak ada yang masuk ke database developer. Favorit dan pengaturanmu tetap tersimpan di perangkatmu.</p></div></div>
+      </article>
+      <article class="qa">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q4" aria-expanded="false" aria-controls="a4"><span>Bagaimana cara mendengarkan tanpa internet?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>Favorit terunduh otomatis lewat WiFi atau data seluler. Setelah terunduh, lagunya bisa diputar kapan saja tanpa koneksi.</p></div></div>
+      </article>
+      <article class="qa">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q5" aria-expanded="false" aria-controls="a5"><span>Porch tersedia untuk perangkat apa?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>Saat ini Porch tersedia untuk Android.</p></div></div>
+      </article>
+      <article class="qa">
+        <svg class="shape" aria-hidden="true"><path/></svg>
+        <button type="button" class="q" id="q6" aria-expanded="false" aria-controls="a6"><span>Di mana saya bisa menemukan versi lama?</span><i class="pm" aria-hidden="true"></i></button>
+        <div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>Semua rilis, termasuk versi sebelumnya, ada di <a href="https://github.com/FM-Florka/porch-releases/releases" target="_blank" rel="noopener">arsip rilis di GitHub</a>.</p></div></div>
       </article>
     </div>
   </div>
@@ -489,6 +802,135 @@
     }
     at++; scroll();
   }, 2200);
+
+  // slider keamanan + bentuk card (tonjolan atas & bawah)
+  const sl = document.getElementById('slider'), prev = document.getElementById('prev'), next = document.getElementById('next');
+  const shape = s => {
+    const w = s.clientWidth, h = s.clientHeight, t = 22, r = 20, a = w * .27, b = w * .73, c = 24;
+    const d =
+      `M${r} ${t}H${a - c}C${a - c/2} ${t} ${a - c/2} 1 ${a} 1H${b}C${b + c/2} 1 ${b + c/2} ${t} ${b + c} ${t}H${w - r}Q${w - 1} ${t} ${w - 1} ${t + r}`
+      + `V${h - t - r}Q${w - 1} ${h - t} ${w - r} ${h - t}H${b + c}C${b + c/2} ${h - t} ${b + c/2} ${h - 1} ${b} ${h - 1}H${a}C${a - c/2} ${h - 1} ${a - c/2} ${h - t} ${a - c} ${h - t}`
+      + `H${r}Q1 ${h - t} 1 ${h - t - r}V${t + r}Q1 ${t} ${r} ${t}Z`;
+    s.querySelectorAll('.shape path').forEach(p => p.setAttribute('d', d));
+  };
+  // bungkus isi agar bisa diskalakan tanpa menggeser titik snap
+  // loop tanpa ujung: 3 set slide (klon - asli - klon), lompat diam-diam ke set tengah
+  const origin = [...sl.querySelectorAll('.slide')], n = origin.length;
+  const clones = () => origin.map(o => { const c = o.cloneNode(true); c.setAttribute('aria-hidden', 'true'); return c; });
+  sl.prepend(...clones()); sl.append(...clones());
+  const slides = [...sl.querySelectorAll('.slide')];
+  slides.forEach(s => { const p = document.createElement('div'); p.className = 'pane'; p.append(...s.childNodes); s.append(p); });
+  // yang sedang giliran membesar, yang lain mengecil, mengikuti geseran
+  const zoom = () => {
+    const step = slides[0].offsetWidth + 18;
+    slides.forEach((s, i) => {
+      const d = Math.min(Math.abs(sl.scrollLeft - i * step) / step, 1), e = d * d * (3 - 2 * d);
+      s.firstChild.style.transform = `scale(${1 - .14 * e})`;
+      s.firstChild.style.opacity = 1 - .5 * e;
+    });
+  };
+  sl.addEventListener('scroll', zoom, {passive: true}); addEventListener('resize', zoom); zoom();
+  const ro = new ResizeObserver(es => es.forEach(e => shape(e.target)));
+  sl.querySelectorAll('.slide').forEach(s => ro.observe(s));
+  const stepW = () => slides[0].offsetWidth + 18;
+  const jump = x => {                     // pindah posisi tanpa animasi & tanpa snap
+    sl.style.scrollSnapType = 'none'; sl.style.scrollBehavior = 'auto';
+    sl.scrollLeft = x; void sl.offsetWidth;
+    sl.style.scrollSnapType = ''; sl.style.scrollBehavior = '';
+  };
+  const state = () => {};
+  let fix = 0;
+  const wrapAround = () => {
+    const w = stepW(), i = Math.round(sl.scrollLeft / w);
+    if (i < n) jump(sl.scrollLeft + n * w); else if (i >= 2 * n) jump(sl.scrollLeft - n * w);
+  };
+  sl.addEventListener('scroll', () => { clearTimeout(fix); fix = setTimeout(wrapAround, 120); }, {passive: true});
+  addEventListener('resize', () => jump(Math.round(sl.scrollLeft / stepW()) % n * stepW() + n * stepW()));
+  jump(n * stepW());
+  const go = d => sl.scrollBy({left: d * (sl.firstElementChild.offsetWidth + 18), behavior: 'smooth'});
+  prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
+  sl.addEventListener('scroll', state, {passive: true}); addEventListener('resize', state); state();
+
+  // cara mulai: muncul saat terlihat
+  const lg = document.getElementById('langkah');
+  if (lg && 'IntersectionObserver' in window) {
+    lg.classList.add('rv');
+    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { lg.classList.add('in'); o.disconnect(); } }), {threshold: .25}).observe(lg);
+  }
+
+  // gelombang jadi bulat & lebar saat kursor mendekat
+  {
+    const gs = [...lg.querySelectorAll('.gel')], gSvg = () => gs.find(v => v.getClientRects().length);
+    const bx = c => ({a: [[c-150,120],[c-100,120],[c-120,30],[c-70,30],[c+70,30],[c+120,30],[c+100,120],[c+150,120]],
+                      b: [[c-170,120],[c-170,60],[c-110,22],[c-30,22],[c+30,22],[c+110,22],[c+170,60],[c+170,120]]});
+    const bv = t => ({a: [[2,t+10],[2,t+20],[90,t+20],[90,t+30],[90,t+70],[90,t+80],[2,t+80],[2,t+90]],
+                      b: [[2,t+4],[58,t+4],[95,t+20],[95,t+42],[95,t+58],[95,t+80],[58,t+96],[2,t+96]]});
+    const R = [0, 0, 0], T = [0, 0, 0]; let gr = 0;
+    const mix = (h, k) => h.a.map((p, i) => [p[0] + (h.b[i][0] - p[0]) * k, p[1] + (h.b[i][1] - p[1]) * k]);
+    const f = p => p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    const seg = q => `C${f(q[1])} ${f(q[2])} ${f(q[3])} L${f(q[4])} C${f(q[5])} ${f(q[6])} ${f(q[7])}`;
+    const draw = () => {
+      const sv = gSvg(); if (!sv) return;
+      const vert = sv.classList.contains('gel-v');
+      const hq = R.map((k, i) => mix(vert ? bv(i * 100) : bx(200 + i * 400), k));
+      let m = ''; hq.forEach((q, i) => { const n = hq[i + 1]; m += seg(q) + (n ? (vert ? 'V' + n[0][1] : 'H' + n[0][0]) : ''); });
+      const a0 = vert ? hq[0][0][1] : hq[0][0][0];
+      const orig = (vert ? 'M2 0 V' : 'M0 120 H') + a0 + m + (vert ? 'V300' : 'H1200');     // jalur beam
+      const ext = (vert ? 'M2 0 V' : 'M-3000 120 H') + a0 + m + (vert ? 'V300' : 'H4200'); // garis & cahaya sampai tepi layar
+      const close = vert ? ' H0 V0 Z' : ' V150 H-3000 Z';
+      sv.querySelectorAll('path').forEach(p => p.setAttribute('d', p.classList.contains('glow') ? ext + close : p.classList.contains('base') ? ext : orig));
+    };
+    const loop = () => {
+      let moving = false;
+      R.forEach((r, i) => { const dl = T[i] - r; if (Math.abs(dl) > .002) { R[i] = r + dl * .14; moving = true; } else R[i] = T[i]; });
+      draw(); gr = moving ? requestAnimationFrame(loop) : 0;
+    };
+    const kick = () => { if (!gr) gr = requestAnimationFrame(loop); };
+    addEventListener('pointermove', e => {
+      if (e.pointerType === 'touch') return;
+      const sv = gSvg(); if (!sv) return;
+      const r = sv.getBoundingClientRect(), vert = sv.classList.contains('gel-v'), S = (vert ? r.height : r.width) / 3;
+      for (let i = 0; i < 3; i++) {
+        const cx = vert ? r.left + r.width * .5 : r.left + r.width * (200 + i * 400) / 1200;
+        const cy = vert ? r.top + r.height * (50 + i * 100) / 300 : r.top + r.height * .5;
+        T[i] = Math.min(1, Math.max(0, 1 - (Math.hypot(e.clientX - cx, e.clientY - cy) - .3 * S) / (.5 * S)));
+      }
+      kick();
+    }, {passive: true});
+    document.documentElement.addEventListener('mouseleave', () => { T.fill(0); kick(); });
+    addEventListener('resize', draw); draw();
+  }
+
+  const kt = document.querySelector('.kartu'); if (kt) ro.observe(kt);
+
+
+  // FAQ: tertutup = kartu biasa, terbuka = chat bubble (ekor tumbuh mengikuti tinggi jawaban)
+  {
+    const list = document.getElementById('faqlist');
+    if (list) {
+      const qs = [...list.querySelectorAll('.qa')];
+      const TAIL = 18;
+      const draw = (it, w, h, t) => {
+        if (!w || !h) return;
+        const tp = Math.max(0, Math.min(1, (t - .25) / .75)), th = TAIL * tp * (2 - tp);   // ekor muncul belakangan, halus
+        const bb = h - th, r = Math.min(22 + 6 * t, bb / 2);
+        const x1 = 36, x2 = 86, xc = 58;                                                   // pangkal & ujung ekor (kiri bawah)
+        const d = `M${r} 0H${w - r}A${r} ${r} 0 0 1 ${w} ${r}V${bb - r}A${r} ${r} 0 0 1 ${w - r} ${bb}H${x2}Q${xc} ${bb} ${x1} ${bb + th}V${bb}H${r}A${r} ${r} 0 0 1 0 ${bb - r}V${r}A${r} ${r} 0 0 1 ${r} 0Z`;
+        it.querySelector('.shape path').setAttribute('d', d);
+      };
+      const upd = it => {
+        const a = it.querySelector('.a'), full = a.firstElementChild.scrollHeight;
+        const t = full ? Math.max(0, Math.min(1, a.offsetHeight / full)) : 0;
+        draw(it, it.offsetWidth, it.offsetHeight, t);
+      };
+      const fro = new ResizeObserver(es => es.forEach(e => upd(e.target)));
+      qs.forEach(it => fro.observe(it));
+      qs.forEach(it => it.querySelector('.q').addEventListener('click', () => {
+        const open = !it.classList.contains('open');
+        qs.forEach(o => { const on = o === it && open; o.classList.toggle('open', on); o.querySelector('.q').setAttribute('aria-expanded', on); });
+      }));
+    }
+  }
 
   const init = () => { measure(); snap(); };
   addEventListener('resize', () => { if (!mq.matches) setOpen(false); init(); });
