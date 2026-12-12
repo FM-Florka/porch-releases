@@ -8,10 +8,10 @@ This repo is dedicated to **releases (APK files)** of porch. The source code is 
 
 ## Download
 
-Latest version: **v0.1.1**
+Latest version: **v0.2.0**
 
 - Releases page: https://github.com/FM-Florka/porch-releases/releases/latest
-- Direct APK download: https://github.com/FM-Florka/porch-releases/releases/download/v0.1.1/porch-v0.1.1.apk
+- Direct APK download: https://github.com/FM-Florka/porch-releases/releases/download/v0.2.0/porch-v0.2.0.apk
 
 porch. is distributed directly as an APK file, not through the Play Store. Download porch. only from this official repo.
 
