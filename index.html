@@ -24,7 +24,13 @@
   a{color:inherit;text-decoration:none}
 
   .hero{position:relative;min-height:100vh;overflow:hidden;background:#1a1420 url("assets/hero-bg.jpg") center/cover no-repeat;
-    display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad)}
+    display:flex;flex-direction:column;justify-content:space-between;padding:var(--pad) var(--pad) calc(var(--pad) + 150px);
+    /* tepi bawah hero 'meleleh': background tetap menyatu dengan section di bawahnya */
+    -webkit-mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201440%20170%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M-60-40H1500V31.9L1499.2,31.9%201461.6,32.1%201422.4,30.8%201410.4,32.1%201403.2,34.9%201397.6,39.0%201393.6,43.8%201385.6,56.0%201380.0,61.6%201372.8,65.5%201364.8,66.8%201356.0,65.1%201348.8,60.7%201343.2,54.4%201334.4,40.4%201328.8,35.1%201321.6,32.4%201317.6,32.3%201313.6,33.3%201308.0,36.2%201302.4,41.0%201297.3,47.2%201293.5,53.6%201291.1,60.0%201289.0,68.8%201286.8,90.4%201284.2,97.6%201280.4,104.0%201274.4,110.7%201267.2,115.6%201259.2,118.7%201250.4,119.9%201241.6,118.9%201233.6,116.0%201226.4,111.3%201220.8,105.6%201216.2,98.4%201213.4,91.2%201210.8,68.0%201208.8,60.0%201206.4,54.2%201202.4,48.0%201196.4,41.6%201190.1,36.8%201183.2,33.4%201176.8,31.6%201169.6,31.1%201162.4,32.1%201156.0,34.4%201147.2,41.0%201133.6,58.6%201126.4,65.6%201116.8,70.9%201105.6,73.0%201094.4,71.3%201084.8,66.5%201077.6,60.2%201064.0,44.7%201055.2,38.3%201049.6,36.1%201044.0,35.0%201032.0,35.4%201023.2,38.3%201014.8,43.2%201006.6,50.4%201001.3,57.6%20998.9,64.0%20998.4,70.4%201004.5,104.8%201004.8,111.2%201003.5,117.6%20999.5,125.6%20992.8,132.3%20984.8,136.5%20975.2,138.1%20965.6,136.6%20957.6,132.6%20950.5,125.6%20946.5,117.6%20945.2,111.2%20945.5,104.8%20951.7,69.6%20950.8,62.4%20948.0,55.4%20941.5,46.4%20932.0,37.3%20924.0,32.1%20915.2,29.1%20909.6,28.4%20903.2,28.8%20892.8,32.1%20884.8,37.9%20872.8,52.2%20866.4,58.0%20858.4,62.2%20850.4,63.6%20841.6,62.2%20834.1,58.4%20827.6,52.8%20814.4,38.1%20809.6,34.5%20804.0,31.7%20796.0,29.5%20785.6,28.6%20776.0,29.2%20768.0,31.2%20762.4,33.9%20757.6,37.4%20748.8,47.3%20743.6,56.8%20738.6,72.0%20735.1,80.0%20729.8,88.8%20724.0,95.7%20716.8,101.7%20708.4,106.4%20699.2,109.3%20690.4,110.2%20681.6,109.4%20672.8,106.9%20664.8,102.8%20657.1,96.8%20650.8,89.6%20645.7,81.6%20642.0,73.6%20637.0,59.2%20632.7,52.0%20628.0,46.5%20623.2,42.4%20617.6,38.9%20612.0,36.5%20600.8,34.0%20581.6,32.9%20570.4,33.4%20561.6,35.8%20556.0,39.0%20551.2,43.5%20548.0,48.5%20541.6,61.4%20536.1,68.0%20528.0,72.8%20519.2,74.2%20510.4,72.2%20502.4,66.6%20497.6,60.0%20490.0,44.0%20486.4,39.6%20482.4,36.2%20476.8,33.2%20471.2,31.5%20464.0,30.5%20456.8,30.7%20445.6,33.2%20436.0,38.2%20425.6,47.2%20417.3,57.6%20413.5,65.6%20412.2,73.6%20417.4,110.4%20417.3,116.8%20415.9,122.4%20411.0,131.2%20404.0,137.9%20395.2,142.3%20384.8,143.9%20376.0,142.7%20368.0,139.2%20361.6,134.2%20356.3,127.2%20353.6,120.8%20352.5,113.6%20354.2,97.6%20357.7,76.8%20357.6,70.4%20356.0,64.0%20349.8,52.8%20339.2,40.3%20329.6,32.6%20320.0,28.4%20311.2,27.1%20300.8,27.1%20292.0,28.4%20284.0,30.9%20279.1,33.6%20274.0,37.6%20260.0,53.5%20253.6,59.3%20244.8,64.0%20236.0,65.6%20227.2,64.6%20218.4,60.7%20211.2,55.3%20196.8,41.5%20192.0,38.2%20186.4,35.5%20179.2,33.6%20171.2,32.9%20163.2,33.5%20156.0,35.4%20150.4,38.1%20145.5,41.6%20141.0,46.4%20138.1,51.2%20135.5,61.6%20134.3,82.4%20132.3,88.8%20129.0,94.4%20124.0,99.8%20118.4,103.5%20112.0,105.8%20104.8,106.7%2097.6,105.7%2091.2,103.2%2085.3,99.2%2080.4,93.6%2077.4,88.0%2075.7,82.4%2074.5,61.6%2072.2,52.0%2069.6,47.3%2066.2,43.2%2056.8,36.6%2048.8,33.8%2040.0,32.5%20-2.4,31.3%20-60.0,27.7Z%27/%3E%3C/svg%3E");
+    mask-image:linear-gradient(#000,#000),url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%201440%20170%27%20preserveAspectRatio=%27none%27%3E%3Cpath%20d=%27M-60-40H1500V31.9L1499.2,31.9%201461.6,32.1%201422.4,30.8%201410.4,32.1%201403.2,34.9%201397.6,39.0%201393.6,43.8%201385.6,56.0%201380.0,61.6%201372.8,65.5%201364.8,66.8%201356.0,65.1%201348.8,60.7%201343.2,54.4%201334.4,40.4%201328.8,35.1%201321.6,32.4%201317.6,32.3%201313.6,33.3%201308.0,36.2%201302.4,41.0%201297.3,47.2%201293.5,53.6%201291.1,60.0%201289.0,68.8%201286.8,90.4%201284.2,97.6%201280.4,104.0%201274.4,110.7%201267.2,115.6%201259.2,118.7%201250.4,119.9%201241.6,118.9%201233.6,116.0%201226.4,111.3%201220.8,105.6%201216.2,98.4%201213.4,91.2%201210.8,68.0%201208.8,60.0%201206.4,54.2%201202.4,48.0%201196.4,41.6%201190.1,36.8%201183.2,33.4%201176.8,31.6%201169.6,31.1%201162.4,32.1%201156.0,34.4%201147.2,41.0%201133.6,58.6%201126.4,65.6%201116.8,70.9%201105.6,73.0%201094.4,71.3%201084.8,66.5%201077.6,60.2%201064.0,44.7%201055.2,38.3%201049.6,36.1%201044.0,35.0%201032.0,35.4%201023.2,38.3%201014.8,43.2%201006.6,50.4%201001.3,57.6%20998.9,64.0%20998.4,70.4%201004.5,104.8%201004.8,111.2%201003.5,117.6%20999.5,125.6%20992.8,132.3%20984.8,136.5%20975.2,138.1%20965.6,136.6%20957.6,132.6%20950.5,125.6%20946.5,117.6%20945.2,111.2%20945.5,104.8%20951.7,69.6%20950.8,62.4%20948.0,55.4%20941.5,46.4%20932.0,37.3%20924.0,32.1%20915.2,29.1%20909.6,28.4%20903.2,28.8%20892.8,32.1%20884.8,37.9%20872.8,52.2%20866.4,58.0%20858.4,62.2%20850.4,63.6%20841.6,62.2%20834.1,58.4%20827.6,52.8%20814.4,38.1%20809.6,34.5%20804.0,31.7%20796.0,29.5%20785.6,28.6%20776.0,29.2%20768.0,31.2%20762.4,33.9%20757.6,37.4%20748.8,47.3%20743.6,56.8%20738.6,72.0%20735.1,80.0%20729.8,88.8%20724.0,95.7%20716.8,101.7%20708.4,106.4%20699.2,109.3%20690.4,110.2%20681.6,109.4%20672.8,106.9%20664.8,102.8%20657.1,96.8%20650.8,89.6%20645.7,81.6%20642.0,73.6%20637.0,59.2%20632.7,52.0%20628.0,46.5%20623.2,42.4%20617.6,38.9%20612.0,36.5%20600.8,34.0%20581.6,32.9%20570.4,33.4%20561.6,35.8%20556.0,39.0%20551.2,43.5%20548.0,48.5%20541.6,61.4%20536.1,68.0%20528.0,72.8%20519.2,74.2%20510.4,72.2%20502.4,66.6%20497.6,60.0%20490.0,44.0%20486.4,39.6%20482.4,36.2%20476.8,33.2%20471.2,31.5%20464.0,30.5%20456.8,30.7%20445.6,33.2%20436.0,38.2%20425.6,47.2%20417.3,57.6%20413.5,65.6%20412.2,73.6%20417.4,110.4%20417.3,116.8%20415.9,122.4%20411.0,131.2%20404.0,137.9%20395.2,142.3%20384.8,143.9%20376.0,142.7%20368.0,139.2%20361.6,134.2%20356.3,127.2%20353.6,120.8%20352.5,113.6%20354.2,97.6%20357.7,76.8%20357.6,70.4%20356.0,64.0%20349.8,52.8%20339.2,40.3%20329.6,32.6%20320.0,28.4%20311.2,27.1%20300.8,27.1%20292.0,28.4%20284.0,30.9%20279.1,33.6%20274.0,37.6%20260.0,53.5%20253.6,59.3%20244.8,64.0%20236.0,65.6%20227.2,64.6%20218.4,60.7%20211.2,55.3%20196.8,41.5%20192.0,38.2%20186.4,35.5%20179.2,33.6%20171.2,32.9%20163.2,33.5%20156.0,35.4%20150.4,38.1%20145.5,41.6%20141.0,46.4%20138.1,51.2%20135.5,61.6%20134.3,82.4%20132.3,88.8%20129.0,94.4%20124.0,99.8%20118.4,103.5%20112.0,105.8%20104.8,106.7%2097.6,105.7%2091.2,103.2%2085.3,99.2%2080.4,93.6%2077.4,88.0%2075.7,82.4%2074.5,61.6%2072.2,52.0%2069.6,47.3%2066.2,43.2%2056.8,36.6%2048.8,33.8%2040.0,32.5%20-2.4,31.3%20-60.0,27.7Z%27/%3E%3C/svg%3E");
+    -webkit-mask-repeat:no-repeat,no-repeat;mask-repeat:no-repeat,no-repeat;
+    -webkit-mask-position:top,center bottom;mask-position:top,center bottom;
+    -webkit-mask-size:100% calc(100% - 169px),max(100%,1200px) 170px;mask-size:100% calc(100% - 169px),max(100%,1200px) 170px}
   .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
   .hero>*{position:relative;z-index:1}
 
@@ -65,6 +71,7 @@
 
   /* NAV mobile: hamburger -> menu layar penuh (lingkaran putih membesar dari tombol) */
   @media(max-width:760px){
+    .hero{-webkit-mask-repeat:no-repeat,repeat-x;mask-repeat:no-repeat,repeat-x;-webkit-mask-size:100% calc(100% - 169px),960px 170px;mask-size:100% calc(100% - 169px),960px 170px;-webkit-mask-position:top,center bottom;mask-position:top,center bottom}
     .logo img{height:36px}
     .nav{position:fixed;inset:0;z-index:50;padding:0;border-radius:0;background:#fff;
       --cx:calc(100% - var(--pad) - 24px);--cy:calc(var(--pad) + 24px);
@@ -107,6 +114,51 @@
     .menu-foot .btn.ghost{color:var(--ink);border-color:rgba(15,17,21,.2);background:none;backdrop-filter:none}
     .menu-foot .btn.ghost .ico{background:rgba(15,17,21,.07)}
     .bottom{margin-top:32px;justify-content:flex-start}.bottom p{text-align:left}
+  }
+
+  /* SECTION: Fitur (bento) */
+  .fitur{background:var(--ink);padding:clamp(40px,6vw,80px) var(--pad) clamp(80px,10vw,140px)}
+  .fitur .wrap{max-width:1200px;margin:0 auto}
+  .fhead{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .fitur h2{font-weight:500;letter-spacing:-.035em;line-height:1.05;font-size:clamp(34px,5vw,60px);max-width:760px}
+  .fitur h2 em{font-style:normal;color:var(--pink)}
+  .fhead p{margin-top:18px;max-width:560px;color:#9aa1ad;font-size:16px;line-height:1.6}
+
+  .cards{display:grid;gap:14px;margin-top:clamp(36px,5vw,64px);grid-template-columns:repeat(6,1fr)}
+  .card{grid-column:span 3;background:#0a0b0e;border:1px solid rgba(255,255,255,.08);border-radius:26px;padding:28px;min-height:200px;display:flex;flex-direction:column;
+    opacity:0;transform:translateY(40px);transition:transform .9s var(--spring),opacity .5s ease,border-color .3s}
+  .card.w4{grid-column:span 4}.card.w2{grid-column:span 2}
+  .cards.in .card{opacity:1;transform:none;transition-delay:calc(var(--i)*90ms)}
+  .cards.in .card:hover{transition-delay:0s}
+  .card h3{font-weight:500;font-size:22px;letter-spacing:-.025em}
+  .card>p{margin-top:auto;padding-top:20px;color:#8b929e;font-size:15px;line-height:1.55;max-width:440px}
+  /* shading border + cahaya dari atas */
+  .card{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#101217,#0a0b0e 55%);border:0}
+  .card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+  .card::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .9s ease;
+    background:radial-gradient(45% 60px at var(--mx,50%) 0,rgba(255,214,228,0.220) 0%,rgba(255,214,228,0.213) 10%,rgba(255,214,228,0.195) 20%,rgba(255,214,228,0.166) 30%,rgba(255,214,228,0.130) 40%,rgba(255,214,228,0.093) 50%,rgba(255,214,228,0.058) 60%,rgba(255,214,228,0.029) 70%,rgba(255,214,228,0.010) 80%,rgba(255,214,228,0.002) 90%,rgba(255,214,228,0.000) 100%),
+      radial-gradient(75% 130px at var(--mx,50%) 0,rgba(224,112,154,0.300) 0%,rgba(224,112,154,0.291) 10%,rgba(224,112,154,0.265) 20%,rgba(224,112,154,0.226) 30%,rgba(224,112,154,0.178) 40%,rgba(224,112,154,0.127) 50%,rgba(224,112,154,0.079) 60%,rgba(224,112,154,0.040) 70%,rgba(224,112,154,0.014) 80%,rgba(224,112,154,0.002) 90%,rgba(224,112,154,0.000) 100%),
+      radial-gradient(110% 240px at var(--mx,50%) 0,rgba(201,88,127,0.160) 0%,rgba(201,88,127,0.155) 10%,rgba(201,88,127,0.142) 20%,rgba(201,88,127,0.121) 30%,rgba(201,88,127,0.095) 40%,rgba(201,88,127,0.068) 50%,rgba(201,88,127,0.042) 60%,rgba(201,88,127,0.021) 70%,rgba(201,88,127,0.007) 80%,rgba(201,88,127,0.001) 90%,rgba(201,88,127,0.000) 100%)}
+  .card.lit::after{opacity:1}
+  .card.lit::before{background:radial-gradient(55% 90px at var(--mx,50%) 0,rgba(255,205,222,.85),rgba(224,112,154,.4) 40%,rgba(201,88,127,.12) 70%,transparent),linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05) 45%,rgba(255,255,255,.02))}
+  .chead{display:flex;align-items:center;gap:8px}
+  .cico{flex:none;display:grid;place-items:center}
+  .cico svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+  .card.duo{display:contents}
+  .duo::before,.duo::after{content:none}
+
+  @media(max-width:860px){
+    .cards{grid-template-columns:1fr}
+    .card,.card.w4,.card.w2{grid-column:auto;min-height:0}
+    /* mobile: Mix playlist + Lirik jadi satu card utuh, atas-bawah */
+    .card.duo{display:flex;padding:0}
+    .duo::before,.duo::after{content:""}
+    .cards .duo>.card{background:none;border-radius:0;opacity:1;transform:none;transition:none}
+    .duo>.card::before,.duo>.card::after{content:none}
+    .duo>.card+.card{background:linear-gradient(rgba(255,255,255,.09),rgba(255,255,255,.09)) 50% 0/calc(100% - 56px) 1px no-repeat}
   }
 
   @keyframes wipe{from{clip-path:inset(-10px 100% -10px 0)}to{clip-path:inset(-10px -10px -10px 0)}}
@@ -157,6 +209,39 @@
     <p>Pemutar musik gratis untuk Android. Cari lagu, simpan favorit, dan ikuti liriknya, tanpa iklan dan tanpa akun.</p>
   </div>
 </header>
+
+<section class="fitur" id="fitur">
+  <div class="wrap">
+    <div class="fhead">
+      <h2>Semua yang kamu butuhkan, <em>tanpa ribet.</em></h2>
+      <p>Porch merangkum yang penting untuk mendengarkan musik di satu tempat, tanpa iklan dan tanpa akun.</p>
+    </div>
+
+    <div class="cards" id="cards">
+      <article class="card w4 lit" style="--i:0">
+        <div class="chead"><span class="cico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Cari &amp; simpan</h3></div>
+        <p>Temukan lagu, artis, dan album, lalu simpan yang kamu suka ke favorit.</p>
+      </article>
+
+      <div class="card duo" style="--i:1">
+      <article class="card w2" style="--i:1">
+        <div class="chead"><span class="cico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span><h3>Mix playlist</h3></div>
+        <p>Susun playlist Mix dengan transisi halus antarlagu.</p>
+      </article>
+
+      <article class="card w2" style="--i:2">
+        <div class="chead"><span class="cico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg></span><h3>Lirik tersinkron</h3></div>
+        <p>Ikuti lirik yang berjalan bersama lagu, lengkap dengan terjemahan.</p>
+      </article>
+      </div>
+
+      <article class="card w4" style="--i:3">
+        <div class="chead"><span class="cico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></span><h3>Dengar offline</h3></div>
+        <p>Favorit terunduh otomatis lewat WiFi atau data seluler, siap didengar kapan saja.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
 <script>
 (() => {
@@ -212,8 +297,27 @@
   }));
 
   // scroll-spy: aktif otomatis kalau section-nya ada
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive('#' + e.target.id); }), {threshold:.5});
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) setActive('#' + e.target.id); }), {rootMargin:'-45% 0px -50% 0px'});
   links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) io.observe(t); });
+
+  const cards = document.getElementById('cards');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { cards.classList.add('in'); o.disconnect(); } }), {threshold:.15}).observe(cards);
+
+  // cahaya pindah ke card yang disorot / disentuh
+  const items = [...cards.querySelectorAll('.card')];
+  const duo = cards.querySelector('.duo');
+  const light = c => {
+    if (matchMedia('(max-width:860px)').matches) { if (duo.contains(c)) c = duo; } // card gabungan menyala utuh
+    else if (c === duo) return;
+    items.forEach(x => x.classList.toggle('lit', x === c));
+  };
+  items.forEach(c => { c.addEventListener('pointerenter', () => light(c)); c.addEventListener('click', () => light(c));
+    // sumber cahaya ikut kursor dengan jeda halus
+    let x = 50, to = 50, raf = 0;
+    const step = () => { x += (to - x) * .08; c.style.setProperty('--mx', x + '%'); raf = Math.abs(to - x) > .1 ? requestAnimationFrame(step) : 0; };
+    const aim = v => { to = v; if (!raf) raf = requestAnimationFrame(step); };
+    c.addEventListener('pointermove', e => { const r = c.getBoundingClientRect(); aim(25 + 50 * (e.clientX - r.left) / r.width); });
+    c.addEventListener('pointerleave', () => aim(50)); });
 
   const init = () => { measure(); snap(); };
   addEventListener('resize', () => { if (!mq.matches) setOpen(false); init(); });
