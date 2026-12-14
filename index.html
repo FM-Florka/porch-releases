@@ -313,10 +313,10 @@
     .gel-h{display:none}.gel-v{display:block;grid-column:1;grid-row:1/-1}
     .stp{grid-column:1/-1;grid-row:var(--r);grid-template-columns:subgrid;grid-template-rows:none;justify-items:stretch;text-align:left}
     .area{grid-column:1;grid-row:1}
-    .nomor{left:45%;top:50%;transform:translate(-50%,-50%);width:50px;min-width:0;font-size:18px}
-    .teks{grid-column:2;grid-row:1;align-self:center;position:relative;margin:0;padding:0 0 0 14px}
-    .teks h3{font-size:20px}
-    .teks p{margin:8px 0 0}
+    .nomor{left:45%;top:50%;transform:translate(-50%,-50%);width:56px;min-width:0;font-size:20px}
+    .teks{grid-column:2;grid-row:1;align-self:center;position:relative;margin:0;padding:0 8px 0 14px}
+    .teks h3{font-size:clamp(22px,6vw,28px);letter-spacing:-.03em}
+    .teks p{margin:10px 0 0;max-width:none;font-size:16px;line-height:1.6}
   }
   @media(prefers-reduced-motion:reduce){.gel .beam,.gel .beam2{animation:none;opacity:0}.gel .glow{animation:none}.stp{transition:none}}
 
@@ -397,6 +397,51 @@
   .a p{margin:0;max-width:640px;padding:2px 26px 58px 26px;color:#8b929e;font-size:15px;line-height:1.65}
   .a a{color:var(--pink-soft);text-decoration:underline;text-underline-offset:3px}
   @media(prefers-reduced-motion:reduce){.a,.a>div,.pm{transition-duration:.01s!important;transition-delay:0s!important}}
+
+  /* FOOTER */
+  .foot{position:relative;isolation:isolate;overflow:hidden;padding:clamp(48px,6vw,80px) var(--pad) clamp(88px,10vw,130px)}
+  .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.14) 30%,rgba(255,205,222,.4) 50%,rgba(255,255,255,.14) 70%,transparent)}
+  .foot .wrap{position:relative;z-index:1;max-width:1200px;margin:0 auto}
+  .fgrid{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,64px)}
+  .fbrand .logo{display:inline-flex;align-items:center;gap:12px}
+  .fbrand .logo img{height:36px}
+  .fname{font-size:26px;font-weight:600;letter-spacing:-.04em;line-height:1;color:#fff}
+  .fname i{font-style:normal;color:var(--pink)}
+  .fbrand p{margin-top:16px;max-width:300px;color:#8b929e;font-size:14px;line-height:1.65}
+  .fcol h4{font-size:13px;font-weight:500;letter-spacing:-.01em;color:#fff}
+  .fcol ul{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:11px}
+  .fcol a{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:#8b929e;transition:color .25s}
+  .fcol a:hover{color:var(--pink-soft)}
+  .fcol a svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .fcol a:focus-visible,.fbrand .logo:focus-visible,.ftopbtn:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:6px}
+  .fbase{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;margin-top:clamp(36px,5vw,60px);padding-top:22px;font-size:13px;color:#6b7280;position:relative}
+  .fbase::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,.04) 70%,transparent)}
+  .ftopbtn{display:inline-flex;align-items:center;gap:8px;color:#8b929e;transition:color .25s}
+  .ftopbtn:hover{color:var(--pink-soft)}
+  .ftopbtn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  /* aurora di dasar footer: terkurung di dalam footer, tidak menambah scroll */
+  .aurora{position:absolute;left:0;right:0;bottom:0;height:clamp(220px,30vw,380px);z-index:0;pointer-events:none;overflow:hidden;contain:paint;
+    -webkit-mask-image:linear-gradient(180deg,transparent,#000 55%);mask-image:linear-gradient(180deg,transparent,#000 55%)}
+  .aurora i{position:absolute;display:block}
+  /* cahaya dasar */
+  .aurora .base{left:-10%;right:-10%;bottom:-45%;height:100%;filter:blur(36px);animation:napas 7s ease-in-out infinite alternate;
+    background:radial-gradient(58% 70% at 50% 100%,rgba(224,112,154,.6),rgba(201,88,127,.2) 55%,transparent 78%)}
+  /* tirai cahaya vertikal */
+  .aurora .rib{left:-20%;right:-20%;bottom:-6%;height:96%;filter:blur(16px);mix-blend-mode:screen;transform-origin:50% 100%;
+    -webkit-mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.55) 45%,transparent 92%);mask-image:linear-gradient(0deg,#000,rgba(0,0,0,.55) 45%,transparent 92%);
+    animation:tirai 16s ease-in-out infinite alternate}
+  .aurora .rib.a{background:repeating-linear-gradient(90deg,transparent 0 3%,rgba(224,112,154,.5) 6%,rgba(255,205,222,.34) 8%,transparent 12% 19%,rgba(201,88,127,.42) 22%,transparent 27% 34%)}
+  .aurora .rib.b{height:78%;opacity:.8;animation-duration:22s;animation-direction:alternate-reverse;
+    background:repeating-linear-gradient(90deg,transparent 0 7%,rgba(255,196,218,.36) 11%,transparent 16% 26%,rgba(240,140,176,.4) 30%,rgba(255,226,236,.26) 32%,transparent 38% 47%)}
+  /* garis cahaya di tepi bawah */
+  .aurora::after{content:"";position:absolute;left:8%;right:8%;bottom:0;height:2px;border-radius:2px;
+    background:linear-gradient(90deg,transparent,rgba(255,205,222,.85) 35%,#fff 50%,rgba(255,205,222,.85) 65%,transparent);
+    box-shadow:0 0 26px 6px rgba(224,112,154,.55),0 0 80px 18px rgba(201,88,127,.3)}
+  @keyframes tirai{from{transform:translateX(-4%) skewX(-7deg) scaleY(.88);opacity:.75}to{transform:translateX(4%) skewX(7deg) scaleY(1.08);opacity:1}}
+  @media(max-width:860px){.fgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.fbrand{grid-column:1/-1}}
+  @media(max-width:520px){.fgrid{grid-template-columns:1fr 1fr}.fgrid .fcol:last-child{grid-column:1/-1}}
+  @media(prefers-reduced-motion:reduce){.aurora i{animation:none}}
 </style>
 </head>
 <body>
@@ -641,6 +686,43 @@
     </div>
   </div>
 </section>
+
+<footer class="foot">
+  <div class="aurora" aria-hidden="true"><i class="base"></i><i class="rib a"></i><i class="rib b"></i></div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a href="#top" class="logo" aria-label="Porch"><img src="assets/logo.png" alt="" onerror="this.style.display='none'"><span class="fname">Porch<i>.</i></span></a>
+        <p>Pemutar musik gratis untuk Android. Tanpa iklan, tanpa akun.</p>
+      </div>
+      <nav class="fcol" aria-label="Produk">
+        <h4>Produk</h4>
+        <ul>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#keamanan">Privasi &amp; keamanan</a></li>
+          <li><a href="#mulai">Cara mulai</a></li>
+        </ul>
+      </nav>
+      <nav class="fcol" aria-label="Unduhan">
+        <h4>Unduhan</h4>
+        <ul>
+          <li><a href="#releases">Rilis terbaru</a></li>
+          <li><a href="https://github.com/FM-Florka/porch-releases/releases" target="_blank" rel="noopener">Arsip rilis <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
+      </nav>
+      <nav class="fcol" aria-label="Bantuan">
+        <h4>Bantuan</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="fbase">
+      <span>© <span id="yr">2026</span> Porch</span>
+      <a href="#top" class="ftopbtn">Kembali ke atas <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></a>
+    </div>
+  </div>
+</footer>
 
 <script>
 (() => {
@@ -931,6 +1013,8 @@
       }));
     }
   }
+
+  const yr = document.getElementById('yr'); if (yr) yr.textContent = new Date().getFullYear();
 
   const init = () => { measure(); snap(); };
   addEventListener('resize', () => { if (!mq.matches) setOpen(false); init(); });
