@@ -1,12 +1,16 @@
-# Porch. 🎵
+<p align="center">
+  <img src="assets/logo.png" alt="Porch. logo" width="120">
+</p>
 
-![Porch. logo](assets/logo.png)
+<h1 align="center">Porch.</h1>
 
-> A place to stop by. A friend to listen with. 🛋️
+<p align="center">
+  <em>A place to stop by. A friend to listen with.</em> 🛋️
+</p>
 
-**Porch.** is a music player for Android. Find songs, save favorites, and build Mixes for every mood — no account, no ads, completely free. 🎧
-
-This repo is dedicated to **releases (APK files)** of Porch. The source code is not stored here. 📦
+<p align="center">
+  <strong>Porch.</strong> is a music player for Android. Find songs, save favorites, and build Mixes for every mood — no account, no ads, completely free. 🎧
+</p>
 
 ---
 
