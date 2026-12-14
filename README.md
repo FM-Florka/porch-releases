@@ -2,18 +2,22 @@
 
 > A place to stop by. A friend to listen with.
 
-**porch.** is a music player for Android. Find songs, save favorites, and build Mixes for every mood — no account, no ads, completely free.
+**Porch.** is a music player for Android. Find songs, save favorites, and build Mixes for every mood — no account, no ads, completely free.
 
 This repo is dedicated to **releases (APK files)** of porch. The source code is not stored here.
 
+---
+
 ## Download
 
-Latest version: **v0.3.0**
+**Latest version: v0.3.0**
 
-- Releases page: https://github.com/FM-Florka/porch-releases/releases/latest
-- Direct APK download: https://github.com/FM-Florka/porch-releases/releases/download/v0.3.0/porch-v0.3.0.apk
+- [Releases page](https://github.com/FM-Florka/porch-releases/releases/latest)
+- [Direct APK download](https://github.com/FM-Florka/porch-releases/releases/download/v0.3.0/porch-v0.3.0.apk)
 
-porch. is distributed directly as an APK file, not through the Play Store. Download porch. only from this official repo.
+> **porch. is distributed directly as an APK file, not through the Play Store.** Download porch. only from this official repo.
+
+---
 
 ## Features
 
@@ -25,16 +29,20 @@ porch. is distributed directly as an APK file, not through the Play Store. Downl
 - **No account** — open the app and start listening right away.
 - **Everything free, no ads.**
 
+---
+
 ## Installation
 
 1. Download the APK file from this repo.
 2. If prompted, allow installation from this source in your Android settings.
 3. Open the downloaded file and tap **Install**.
 
-Notes:
+**Notes:**
 
 - Android shows a warning for every app installed from outside the Play Store. For APKs from this repo, that warning is expected.
 - After porch. is installed, you can turn off the "install apps from this source" permission in your Android settings.
+
+---
 
 ## Quick FAQ
 
@@ -53,12 +61,17 @@ Yes, for songs that have already been downloaded. Save your favorite songs, and 
 **What is a Mix?**
 A feature that connects songs with smooth, gapless transitions. You can adjust each transition yourself, to match the mood.
 
+---
+
 ## Privacy
 
 porch. doesn't ask for an account, so there is no personal data you need to hand over just to listen to music — no email, no password, no phone number, no card details.
+
+---
 
 ## Release list
 
 | Version | File |
 | --- | --- |
+| v0.3.0 | [porch-v0.3.0.apk](https://github.com/FM-Florka/porch-releases/releases/download/v0.3.0/porch-v0.3.0.apk) |
 | v0.1.0 | [porch-v0.1.0.apk](https://github.com/FM-Florka/porch-releases/releases/download/v0.1.0/porch-v0.1.0.apk) |
