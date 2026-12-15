@@ -1,0 +1,266 @@
+/* SECTION: Keamanan (30 / 70) */
+.aman {
+    padding: clamp(60px, 8vw, 120px) var(--pad);
+    overflow: hidden;
+}
+.aman .wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    gap: clamp(24px, 4vw, 56px);
+    align-items: center;
+}
+.aman h2 {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-size: clamp(34px, 4.4vw, 54px);
+}
+.aman .sub {
+    margin-top: 18px;
+    color: #9aa1ad;
+    font-size: 16px;
+    line-height: 1.6;
+    max-width: 420px;
+}
+.nav-s {
+    display: flex;
+    gap: 10px;
+    margin-top: 28px;
+}
+.nav-s button {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: none;
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition:
+        background 0.3s,
+        opacity 0.3s,
+        transform 0.45s var(--spring);
+}
+.nav-s button:hover:not(:disabled) {
+    background: var(--pink);
+}
+.nav-s button:active {
+    transform: scale(0.92);
+}
+.nav-s button:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+.nav-s svg,
+.comp svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.nav-s svg {
+    width: 18px;
+    height: 18px;
+}
+.track-s {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 2px;
+}
+.track-s::-webkit-scrollbar {
+    display: none;
+}
+.slide {
+    position: relative;
+    isolation: isolate;
+    flex: 0 0 min(380px, 86%);
+    height: 470px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    padding: 52px 26px 50px;
+}
+.pane {
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: 52px 26px 50px;
+    transform-origin: 50% 50%;
+    will-change: transform;
+}
+.slide {
+    padding: 0 !important;
+}
+.pane > .shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+.shape path {
+    fill: url(#cbg);
+    stroke: url(#cline);
+    stroke-width: 1;
+}
+.shead {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+.num {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--pink);
+}
+.slide h3 {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+}
+.slide p {
+    margin-top: 10px;
+    min-height: 48px;
+    color: #8b929e;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.comp {
+    position: relative;
+    isolation: isolate;
+    flex: 1;
+    margin-top: 22px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #101217, #0a0b0e 55%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+    text-align: center;
+}
+.comp::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            55% 90px at var(--mx, 50%) 0,
+            rgba(255, 205, 222, 0.85),
+            rgba(224, 112, 154, 0.4) 40%,
+            rgba(201, 88, 127, 0.12) 70%,
+            transparent
+        ),
+        linear-gradient(
+            180deg,
+            rgba(255, 255, 255, 0.14),
+            rgba(255, 255, 255, 0.05) 45%,
+            rgba(255, 255, 255, 0.02)
+        );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+.comp::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            45% 60px at var(--mx, 50%) 0,
+            rgba(255, 214, 228, 0.22) 0%,
+            rgba(255, 214, 228, 0.213) 10%,
+            rgba(255, 214, 228, 0.195) 20%,
+            rgba(255, 214, 228, 0.166) 30%,
+            rgba(255, 214, 228, 0.13) 40%,
+            rgba(255, 214, 228, 0.093) 50%,
+            rgba(255, 214, 228, 0.058) 60%,
+            rgba(255, 214, 228, 0.029) 70%,
+            rgba(255, 214, 228, 0.01) 80%,
+            rgba(255, 214, 228, 0.002) 90%,
+            rgba(255, 214, 228, 0) 100%
+        ),
+        radial-gradient(
+            75% 130px at var(--mx, 50%) 0,
+            rgba(224, 112, 154, 0.3) 0%,
+            rgba(224, 112, 154, 0.291) 10%,
+            rgba(224, 112, 154, 0.265) 20%,
+            rgba(224, 112, 154, 0.226) 30%,
+            rgba(224, 112, 154, 0.178) 40%,
+            rgba(224, 112, 154, 0.127) 50%,
+            rgba(224, 112, 154, 0.079) 60%,
+            rgba(224, 112, 154, 0.04) 70%,
+            rgba(224, 112, 154, 0.014) 80%,
+            rgba(224, 112, 154, 0.002) 90%,
+            rgba(224, 112, 154, 0) 100%
+        ),
+        radial-gradient(
+            110% 240px at var(--mx, 50%) 0,
+            rgba(201, 88, 127, 0.16) 0%,
+            rgba(201, 88, 127, 0.155) 10%,
+            rgba(201, 88, 127, 0.142) 20%,
+            rgba(201, 88, 127, 0.121) 30%,
+            rgba(201, 88, 127, 0.095) 40%,
+            rgba(201, 88, 127, 0.068) 50%,
+            rgba(201, 88, 127, 0.042) 60%,
+            rgba(201, 88, 127, 0.021) 70%,
+            rgba(201, 88, 127, 0.007) 80%,
+            rgba(201, 88, 127, 0.001) 90%,
+            rgba(201, 88, 127, 0) 100%
+        );
+}
+.comp .big {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--pink-soft);
+    border: 1px solid rgba(201, 88, 127, 0.4);
+    box-shadow: 0 0 0 12px rgba(201, 88, 127, 0.08);
+}
+.comp .big svg {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.7;
+}
+.comp b {
+    font-size: 15px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+.comp small {
+    font-size: 12px;
+    color: #8b929e;
+}
+@media (max-width: 860px) {
+    .aman .wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .slide {
+        height: 450px;
+    }
+    .nav-s {
+        margin-top: 20px;
+    }
+}

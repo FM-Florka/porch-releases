@@ -1,0 +1,334 @@
+/* SECTION: Releases (card rilis terbaru) */
+.rilis {
+    padding: clamp(40px, 6vw, 90px) var(--pad)
+        clamp(80px, 10vw, 140px);
+    overflow: hidden;
+}
+.rl {
+    position: relative;
+    max-width: none;
+    margin: 0 auto;
+}
+.rilis {
+    padding-left: 0;
+    padding-right: 0;
+}
+/* jaring jaringan (node & garis) di belakang card; memudar ke semua sisi supaya tidak terpotong di batas section */
+.rilis {
+    position: relative;
+    isolation: isolate;
+}
+.rilis .web .bt,
+.rilis .web .bh {
+    stroke-dasharray: 16 184;
+    stroke-dashoffset: 16;
+    animation: bmt 6s cubic-bezier(0.4, 0, 0.3, 1) infinite;
+}
+.rilis .web .bt {
+    stroke: #e0709a;
+    stroke-width: 1.6;
+    opacity: 0.55;
+}
+.rilis .web .bh {
+    stroke: #ffe3ee;
+    stroke-width: 2.1;
+    stroke-dasharray: 3 197;
+    stroke-dashoffset: 3;
+    animation-name: bmh;
+}
+@keyframes bmt {
+    0% {
+        stroke-dashoffset: 16;
+    }
+    45%,
+    100% {
+        stroke-dashoffset: -100;
+    }
+}
+@keyframes bmh {
+    0% {
+        stroke-dashoffset: 3;
+    }
+    45%,
+    100% {
+        stroke-dashoffset: -113;
+    }
+}
+.rilis .web .pl {
+    fill: none;
+    stroke: #ffcdde;
+    stroke-width: 1;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pl 3.8s ease-out infinite;
+}
+@keyframes pl {
+    0% {
+        transform: scale(0.5);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(2.4);
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rilis .web .bt,
+    .rilis .web .bh {
+        animation: none;
+        opacity: 0;
+    }
+    .rilis .web .pl {
+        animation: none;
+        opacity: 0.25;
+    }
+}
+.rilis .web {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: min(1500px, 150%);
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: -1;
+    pointer-events: none;
+    -webkit-mask-image:
+        radial-gradient(
+            closest-side,
+            #000 30%,
+            rgba(0, 0, 0, 0.6) 62%,
+            transparent 98%
+        ),
+        linear-gradient(
+            transparent 0,
+            rgba(0, 0, 0, 0.55) 14%,
+            #000 30%,
+            #000 72%,
+            transparent 100%
+        );
+    mask-image:
+        radial-gradient(
+            closest-side,
+            #000 30%,
+            rgba(0, 0, 0, 0.6) 62%,
+            transparent 98%
+        ),
+        linear-gradient(
+            transparent 0,
+            rgba(0, 0, 0, 0.55) 14%,
+            #000 30%,
+            #000 72%,
+            transparent 100%
+        );
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+}
+.kartu {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 340px;
+    padding: 72px clamp(22px, 6vw, 64px) 68px;
+}
+.kartu > .shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+}
+.kartu h3 {
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-size: clamp(30px, 4.6vw, 50px);
+}
+.kartu h3 em {
+    font-style: normal;
+    font-weight: 700;
+    background: linear-gradient(
+        90deg,
+        #f6d3df,
+        #e0709a 45%,
+        #c9587f
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+.kartu .shape path:first-of-type {
+    fill: url(#kfade);
+    stroke: url(#kline);
+}
+.kartu .shape .glow {
+    fill: url(#rg);
+    stroke: none;
+}
+.kartu .shape .lite {
+    fill: none;
+    stroke: url(#rl2);
+    stroke-width: 1.2;
+}
+.kartu > p {
+    max-width: min(100%, 48ch);
+    margin-top: 14px;
+    color: #8b929e;
+    font-size: 15px;
+    line-height: 1.55;
+}
+.kartu .btn {
+    margin-top: 34px;
+    width: min(100%, 420px);
+}
+/* tombol Download di card rilis: pink, border shading putih (seperti card), ikon tanpa background */
+.kartu .btn.primary {
+    position: relative;
+    isolation: isolate;
+    width: auto;
+    height: 64px;
+    padding: 0 28px 0 32px;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #fff;
+    text-shadow: none;
+    box-shadow: none;
+    border: 0;
+    background: linear-gradient(
+        180deg,
+        #e58aab 0%,
+        #c9587f 55%,
+        #b34a70 100%
+    );
+    transition:
+        transform 0.45s var(--spring),
+        filter 0.4s ease;
+}
+.kartu .btn.primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.55),
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 255, 255, 0.06)
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    transition: opacity 0.4s;
+}
+.kartu .btn.primary:hover {
+    background: linear-gradient(
+        180deg,
+        #e58aab 0%,
+        #c9587f 55%,
+        #b34a70 100%
+    );
+    box-shadow: none;
+    filter: brightness(1.08);
+}
+.kartu .btn.primary .ico {
+    width: auto;
+    height: auto;
+    color: #fff;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+.kartu .aksi {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 34px;
+    width: 100%;
+}
+.kartu .aksi .btn {
+    margin-top: 0;
+}
+/* tombol sekunder: hitam, border shading putih */
+.kartu .btn.ghost {
+    position: relative;
+    isolation: isolate;
+    width: auto;
+    height: 64px;
+    padding: 0 28px 0 32px;
+    gap: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    color: #fff;
+    background: linear-gradient(180deg, #171a21, #0a0b0e);
+    border: 0;
+    box-shadow: none;
+    backdrop-filter: none;
+    transition:
+        transform 0.45s var(--spring),
+        background 0.4s ease;
+}
+.kartu .btn.ghost::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.28),
+        rgba(255, 255, 255, 0.07) 50%,
+        rgba(255, 255, 255, 0.03)
+    );
+    -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+}
+.kartu .btn.ghost:hover {
+    background: linear-gradient(180deg, #1d2028, #0d0f13);
+}
+.kartu .btn.ghost .ico {
+    width: auto;
+    height: auto;
+    background: none;
+    color: #fff;
+}
+.kartu .btn.ghost .ico svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.1;
+    transition: transform 0.5s var(--spring);
+}
+.kartu .btn.ghost:hover .ico svg {
+    transform: translate(2px, -2px);
+}
+.kartu .btn.primary .ico svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2.1;
+    transition: transform 0.5s var(--spring);
+}
+.kartu .btn.primary:hover .ico svg {
+    transform: translateY(2px);
+}
+.kartu .note {
+    margin-top: 18px;
+    font-size: 12.5px;
+    letter-spacing: 0.04em;
+    color: #8b929e;
+}

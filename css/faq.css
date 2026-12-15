@@ -1,0 +1,131 @@
+/* SECTION: FAQ (tertutup = kartu biasa, terbuka = chat bubble) */
+.faq {
+    padding: clamp(40px, 6vw, 90px) var(--pad)
+        clamp(80px, 10vw, 140px);
+}
+.faq .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+}
+.faq h2 {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    font-size: clamp(34px, 5vw, 60px);
+}
+.faq h2 em {
+    font-style: normal;
+    color: var(--pink);
+}
+.qlist {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: clamp(32px, 5vw, 56px);
+}
+.qa {
+    position: relative;
+    isolation: isolate;
+}
+.qa .shape path {
+    stroke: url(#qline);
+}
+.qa > .shape {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: visible;
+    pointer-events: none;
+}
+.q {
+    width: 100%;
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: none;
+    border: 0;
+    color: #fff;
+    cursor: pointer;
+    font:
+        500 18px/1.35 "Inter",
+        system-ui,
+        sans-serif;
+    letter-spacing: -0.02em;
+    text-align: left;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0 26px 0 26px;
+}
+.q:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: -4px;
+    border-radius: 22px;
+}
+.pm {
+    position: relative;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    transition: transform 0.6s var(--spring);
+}
+.pm::before,
+.pm::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 14px;
+    height: 2px;
+    margin: -1px 0 0 -7px;
+    border-radius: 2px;
+    background: var(--pink-soft);
+}
+.pm::after {
+    transform: rotate(90deg);
+}
+.qa.open .pm {
+    transform: rotate(135deg);
+}
+.a {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.75s
+        cubic-bezier(0.22, 1, 0.36, 1);
+}
+.qa.open .a {
+    grid-template-rows: 1fr;
+}
+.a > div {
+    min-height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    transition: visibility 0s 0.75s;
+}
+.qa.open .a > div {
+    visibility: visible;
+    transition-delay: 0s;
+}
+.a p {
+    margin: 0;
+    max-width: 640px;
+    padding: 2px 26px 58px 26px;
+    color: #8b929e;
+    font-size: 15px;
+    line-height: 1.65;
+}
+.a a {
+    color: var(--pink-soft);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .a,
+    .a > div,
+    .pm {
+        transition-duration: 0.01s !important;
+        transition-delay: 0s !important;
+    }
+}

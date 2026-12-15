@@ -1,0 +1,23 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'>
+<defs>
+<filter id='p' x='-5%' y='-50%' width='110%' height='200%'>
+<feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' result='n'/>
+<feDisplacementMap in='SourceGraphic' in2='n' scale='2.2'/>
+</filter>
+</defs>
+<g fill='none' stroke='#c9587f' stroke-linecap='round' filter='url(#p)'>
+<path stroke-width='3.2'
+    d='
+        M4 9 
+        C24 5 48 10 82 7 
+        S142 5 172 8 
+        S192 7 197 6
+    '/>
+<path stroke-width='1.6' opacity='.7'
+    d='
+        M7 6.5 
+        C42 10 72 5 112 8 
+        S166 9 195 7
+    '/>
+</g>
+</svg>
